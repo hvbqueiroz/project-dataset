@@ -71,7 +71,9 @@ def export_iceberg(con, root: Path, tables: list[str], namespace: str) -> None:
         for t in tables:
             arrow = con.sql(f"SELECT * FROM {q(t)}").fetch_arrow_table()
             table = catalog.create_table(f"{namespace}.{t}", schema=arrow.schema)
-            table.append(arrow)
+            # An empty append writes a manifest DuckDB cannot read.
+            if arrow.num_rows:
+                table.append(arrow)
     finally:
         catalog.close()
 

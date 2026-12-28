@@ -100,7 +100,19 @@ INSERT pd.expected_rows (dataset, size, table_name, expected) VALUES
     ('wwi', 'base', 'warehouse_stockitems', 227),
     ('wwi', 'base', 'warehouse_stockitemstockgroups', 442),
     ('wwi', 'base', 'warehouse_stockitemtransactions', 236667),
-    ('wwi', 'base', 'warehouse_vehicletemperatures', 65998);
+    ('wwi', 'base', 'warehouse_vehicletemperatures', 65998),
+    ('finance', 'small', 'exchange', 8),
+    ('finance', 'small', 'security', 500),
+    ('finance', 'small', 'account', 20000),
+    ('finance', 'small', 'daily_price', 261000),
+    ('finance', 'small', 'quote', 6525000),
+    ('finance', 'small', 'trade', 5220000),
+    ('iot', 'small', 'site', 20),
+    ('iot', 'small', 'device_model', 15),
+    ('iot', 'small', 'device', 1000),
+    ('iot', 'small', 'reading', 16636997),
+    ('iot', 'small', 'alert', 86888),
+    ('iot', 'small', 'maintenance', 1883);
 GO
 
 IF OBJECT_ID('pd.test_results') IS NULL
