@@ -208,6 +208,7 @@
         '<div class="facts"><span class="pill">' + d.tables.length + ' related tables</span>' +
         '<span class="pill">' + fmtInt(sum(d.tables, function (t) { return t.rows; })) + ' rows</span>' +
         '<span class="pill">' + esc(d.sizes[0].id) + '</span>' +
+        (d.tested ? '' : '<span class="pill warn">Not tested with PolyBase yet</span>') +
         FORMATS.map(function (f) { return '<span class="pill">' + FORMAT_LABEL[f].split(' ')[0] + ' ' + fmtBytes(totals[f]) + '</span>'; }).join('') +
         '</div><a href="dataset.html?id=' + d.id + '">Tables, relationships and SQL &rarr;</a></div>';
     }).join('');
@@ -236,6 +237,7 @@
     document.title = d.title + ' | Project Dataset';
     var size = d.sizes[0].id;
     var totals = datasetTotals(d);
+    var st = d.tested ? 'tested' : 'untested';
 
     var sizeRows = FORMATS.map(function (f) {
       return '<tr><td>' + FORMAT_LABEL[f] + '</td><td class="num">' + fmtBytes(totals[f]) + '</td><td><code>' +
@@ -248,7 +250,7 @@
       var rels = d.relationships.filter(function (r) { return r.from === t.name || r.to === t.name; });
       return '<details class="table"><summary><strong>' + esc(t.name) + '</strong><span>' + fmtInt(t.rows) + ' rows</span>' +
         '<span class="n">' + t.columns.length + ' columns &middot; Parquet ' + fmtBytes(t.bytes.parquet) + '</span></summary>' +
-        '<div class="body"><table><thead><tr><th>Column</th><th>SQL type (inferred by PolyBase)</th></tr></thead><tbody>' +
+        '<div class="body"><table><thead><tr><th>Column</th><th>' + (d.typeSource === 'polybase' ? 'SQL type (inferred by PolyBase)' : 'SQL type (expected, from the source)') + '</th></tr></thead><tbody>' +
         t.columns.map(function (c) { return '<tr><td><code>' + esc(c.name) + '</code></td><td><code>' + esc(c.type) + '</code></td></tr>'; }).join('') +
         '</tbody></table>' +
         (rels.length ? '<p><strong>Relationships:</strong></p><ul>' + rels.map(function (r) {
@@ -270,6 +272,7 @@
       '<span class="pill">' + fmtInt(sum(d.tables, function (t) { return t.rows; })) + ' rows</span><span class="pill">Size: ' + esc(d.sizes[0].label) + '</span></div>' +
       '<div class="notice' + (d.licenseStatus === 'ok' ? ' info' : '') + '"><strong>Source:</strong> ' + esc(d.source) +
       '<br><strong>License:</strong> ' + esc(d.license) + '</div>' +
+      (d.tested ? '' : '<div class="notice"><strong>Not tested with PolyBase yet.</strong> The files are published and row counts were checked with DuckDB, but the SQL below hasn\'t been run on SQL Server or Azure SQL Database for this dataset yet.</div>') +
 
       '<h2>1. Create the data source</h2>' +
       tabs('setup', [
@@ -282,10 +285,10 @@
 
       '<h2>3. Turn it into a database</h2><p>One view per table over Parquet. After this, query <code>' + esc(d.id) +
       '.' + esc(d.tables[0].name) + '</code> like a local table.</p>' +
-      snippet('Views', viewsSql(d, size), 'tested') +
+      snippet('Views', viewsSql(d, size), st) +
 
-      '<h2>4. Join all ' + d.tables.length + ' tables</h2><p>' + esc(d.joinCheck) + '</p>' +
-      snippet('Join check and example query (needs step 3)', JOINS[d.id].join('\n'), 'tested') +
+      (JOINS[d.id] ? '<h2>4. Join all ' + d.tables.length + ' tables</h2><p>' + esc(d.joinCheck) + '</p>' +
+        snippet('Join check and example query (needs step 3)', JOINS[d.id].join('\n'), st) : '') +
 
       '<h2>Tables</h2>' + tableDetails +
       '<h2>Relationships</h2><table><thead><tr><th>Table</th><th>Columns</th><th></th><th>References</th><th>Columns</th></tr></thead><tbody>' +
@@ -299,8 +302,8 @@
       var current = document.querySelector('[data-tabs="fmt"] [aria-selected="true"]');
       var sel = current ? current.getAttribute('data-key') : 'parquet';
       document.getElementById('queryTabs').innerHTML = tabs('fmt', FORMATS.map(function (f) {
-        var tested = f === 'parquet' || f === 'delta';
-        var note = tested ? '' : '<p class="notice">Typed ' + FORMAT_LABEL[f] +
+        var tested = d.tested && (f === 'parquet' || f === 'delta');
+        var note = tested || !d.tested ? '' : '<p class="notice">Typed ' + FORMAT_LABEL[f] +
           ' reads like this haven\'t been tested yet. The test suite read every ' + FORMAT_LABEL[f] +
           ' file successfully with exact row counts, but as whole lines rather than typed columns.</p>';
         return { key: f, label: FORMAT_LABEL[f] + ' (' + fmtBytes(t.bytes[f]) + ')', html: note + snippet(t.name + ' as ' + FORMAT_LABEL[f], querySql(d, size, t, f), tested ? 'tested' : 'untested') };
@@ -316,7 +319,7 @@
     }
     var ok = '<span class="pill ok">Works</span>', no = '<span class="pill bad">Not supported</span>';
     el.innerHTML =
-      '<h1>What works where</h1><p class="lead">Every published table was read through PolyBase on both platforms, with row counts checked against the generator. ' +
+      '<h1>What works where</h1><p class="lead">Every TPC-H and Contoso table was read through PolyBase on both platforms, with row counts checked against the generator. Wide World Importers is published but not tested yet. ' +
       'Tested 2026-12-27.</p>' +
       '<h2>Formats, through Azure Blob Storage (<code>abs://</code>)</h2>' +
       '<table class="matrix"><thead><tr><th>Format</th><th>SQL Server 2025</th><th>Azure SQL Database</th></tr></thead><tbody>' +

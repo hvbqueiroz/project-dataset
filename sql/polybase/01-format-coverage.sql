@@ -69,7 +69,38 @@ INSERT pd.expected_rows (dataset, size, table_name, expected) VALUES
     ('contoso', '1m', 'orders',           980666),
     ('contoso', '1m', 'product',            2517),
     ('contoso', '1m', 'sales',           2349091),
-    ('contoso', '1m', 'store',                74);
+    ('contoso', '1m', 'store',                74),
+    ('wwi', 'base', 'application_cities', 37940),
+    ('wwi', 'base', 'application_countries', 190),
+    ('wwi', 'base', 'application_deliverymethods', 10),
+    ('wwi', 'base', 'application_paymentmethods', 4),
+    ('wwi', 'base', 'application_people', 1111),
+    ('wwi', 'base', 'application_stateprovinces', 53),
+    ('wwi', 'base', 'application_systemparameters', 1),
+    ('wwi', 'base', 'application_transactiontypes', 13),
+    ('wwi', 'base', 'purchasing_purchaseorderlines', 8367),
+    ('wwi', 'base', 'purchasing_purchaseorders', 2074),
+    ('wwi', 'base', 'purchasing_suppliercategories', 9),
+    ('wwi', 'base', 'purchasing_suppliers', 13),
+    ('wwi', 'base', 'purchasing_suppliertransactions', 2438),
+    ('wwi', 'base', 'sales_buyinggroups', 2),
+    ('wwi', 'base', 'sales_customercategories', 8),
+    ('wwi', 'base', 'sales_customers', 663),
+    ('wwi', 'base', 'sales_customertransactions', 97147),
+    ('wwi', 'base', 'sales_invoicelines', 228265),
+    ('wwi', 'base', 'sales_invoices', 70510),
+    ('wwi', 'base', 'sales_orderlines', 231412),
+    ('wwi', 'base', 'sales_orders', 73595),
+    ('wwi', 'base', 'sales_specialdeals', 2),
+    ('wwi', 'base', 'warehouse_coldroomtemperatures', 4),
+    ('wwi', 'base', 'warehouse_colors', 36),
+    ('wwi', 'base', 'warehouse_packagetypes', 14),
+    ('wwi', 'base', 'warehouse_stockgroups', 10),
+    ('wwi', 'base', 'warehouse_stockitemholdings', 227),
+    ('wwi', 'base', 'warehouse_stockitems', 227),
+    ('wwi', 'base', 'warehouse_stockitemstockgroups', 442),
+    ('wwi', 'base', 'warehouse_stockitemtransactions', 236667),
+    ('wwi', 'base', 'warehouse_vehicletemperatures', 65998);
 GO
 
 IF OBJECT_ID('pd.test_results') IS NULL
@@ -96,7 +127,7 @@ GO
 -- authenticates as the signed-in Entra user (see README.md and the website's What works where page).
 DECLARE @only_sources  nvarchar(200) = N'pd_abs';
 DECLARE @only_formats  nvarchar(200) = N'csv,parquet,json,delta';
-DECLARE @only_datasets nvarchar(200) = N'tpch,contoso';
+DECLARE @only_datasets nvarchar(200) = N'tpch,contoso,wwi';
 
 DECLARE @run_id   uniqueidentifier = NEWID();
 DECLARE @platform nvarchar(128) =

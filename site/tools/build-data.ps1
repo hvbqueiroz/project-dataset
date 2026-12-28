@@ -52,6 +52,39 @@ $meta = [ordered]@{
     )
     joinCheck = 'All 8 tables joined: 2,349,091 sales lines, 1,192,822 with equal exchange rates, on SQL Server 2025 and Azure SQL Database. Note: currencyexchange.Exchange and sales.ExchangeRate are not interchangeable.'
   }
+  # Datasets with a `manifest` take their tables, row counts, column types and
+  # relationships from the published manifest.json instead of the lists above.
+  wwi = [ordered]@{
+    id = 'wwi'; title = 'Wide World Importers'; domain = 'Wholesale and supply chain'
+    summary = 'Microsoft''s sample wholesale company: customers, suppliers, stock items, purchase orders, sales orders, invoices and warehouse transactions, with 98 foreign keys across 31 tables. The 17 temporal history (_Archive) tables are not included, and geography columns are stored as text (WKT).'
+    source = 'Microsoft SQL Server samples, WideWorldImporters-Full.bak (OLTP), exported table by table to five formats.'
+    license = 'MIT (Microsoft SQL Server samples, Copyright (c) Microsoft Corporation).'
+    licenseStatus = 'ok'
+    sizes = @([ordered]@{ id = 'base'; label = 'Base sample (about 24 MB as Parquet)' })
+    manifest = 'wwi/base/manifest.json'
+    tested = $false
+    joinCheck = 'Not tested with PolyBase yet.'
+  }
+}
+$meta.tpch.tested = $true; $meta.contoso.tested = $true
+
+# DuckDB types in manifest.json -> the SQL types PolyBase infers for the same Parquet
+# columns (as observed for TPC-H and Contoso).
+function Convert-Type([string]$t) {
+  switch -regex ($t) {
+    '^VARCHAR$'        { 'varchar(8000)'; break }
+    '^INTEGER$'        { 'int'; break }
+    '^SMALLINT$'       { 'smallint'; break }
+    '^BIGINT$'         { 'bigint'; break }
+    '^BOOLEAN$'        { 'bit'; break }
+    '^DATE$'           { 'date'; break }
+    '^TIMESTAMP'       { 'datetime2(7)'; break }
+    '^DOUBLE$'         { 'float'; break }
+    '^FLOAT$'          { 'real'; break }
+    '^BLOB$'           { 'varbinary(8000)'; break }
+    '^DECIMAL\((.+)\)$' { "decimal($($Matches[1]))"; break }
+    default            { throw "Unmapped manifest type: $t" }
+  }
 }
 
 # Column types inferred by PolyBase (Azure SQL Database run)
@@ -83,6 +116,16 @@ do {
 
 $datasets = foreach ($d in $meta.Values) {
   $size = $d.sizes[0].id
+  if ($d.manifest) {
+    $r = Invoke-WebRequest "$blobBase/$($d.manifest)" -UseBasicParsing
+    $m = [Text.Encoding]::UTF8.GetString($r.RawContentStream.ToArray()).TrimStart([char]0xFEFF) | ConvertFrom-Json
+    $d.rows = [ordered]@{}
+    foreach ($t in $m.tables) {
+      $d.rows[$t] = [int64]$m.validation.$t.expected_rows
+      $columns["$($d.id)/$t"] = @($m.schema.$t | ForEach-Object { [ordered]@{ name = $_.column; type = (Convert-Type $_.type) } })
+    }
+    $d.relationships = @($m.relationships | ForEach-Object { , @($_.from, ($_.from_columns -join ', '), $_.to, ($_.to_columns -join ', ')) })
+  }
   $tables = foreach ($t in $d.rows.Keys) {
     $bytes = [ordered]@{}
     foreach ($f in 'parquet', 'delta', 'csv', 'json') { $bytes[$f] = [int64]$sizes["$($d.id)/$size/$f/$t"] }
@@ -91,6 +134,7 @@ $datasets = foreach ($d in $meta.Values) {
   [ordered]@{
     id = $d.id; title = $d.title; domain = $d.domain; summary = $d.summary; source = $d.source
     license = $d.license; licenseStatus = $d.licenseStatus; sizes = $d.sizes; joinCheck = $d.joinCheck
+    tested = [bool]$d.tested; typeSource = $(if ($d.manifest) { 'manifest' } else { 'polybase' })
     tables = @($tables)
     relationships = @($d.relationships | ForEach-Object { [ordered]@{ from = $_[0]; fromCols = $_[1]; to = $_[2]; toCols = $_[3] } })
   }
