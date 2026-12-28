@@ -4,7 +4,7 @@ generator/AGENTS.md
 generator/tasks/
 
 # Generated data and local environments
-data/
+/data/
 .venv/
 __pycache__/
 *.pyc
