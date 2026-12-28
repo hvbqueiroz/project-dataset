@@ -8,6 +8,7 @@ Related, multi-table datasets (whole databases, not single files) in **CSV, Parq
 |---|---|---|
 | TPC-H, scale factor 0.1 | 8 | `tpch/sf0.1/<format>/<table>/` |
 | Contoso, 1M orders | 8 | `contoso/1m/<format>/<table>/` |
+| Wide World Importers (Microsoft sample) | 31 | `wwi/base/<format>/<table>/` |
 
 Storage: `https://projectdataset.blob.core.windows.net/datasets` (anonymous read and list).
 
@@ -38,4 +39,5 @@ On SQL Server 2025, first enable PolyBase with `EXEC sp_configure 'polybase enab
 - **Tested:** Parquet, Delta, CSV and JSON on SQL Server 2025 and Azure SQL Database through Azure Blob Storage. Details on the website's "What works where" page.
 - **Iceberg** copies are generated but not published yet; PolyBase doesn't read Iceberg.
 - **TPC-H** data is generated with DuckDB's TPC-H extension. TPC-H is a trademark of the Transaction Processing Performance Council; this is not a TPC benchmark result.
+- **Wide World Importers** is Microsoft's SQL Server sample (MIT), exported table by table; geography columns are WKT text.
 - **Contoso** comes from SQLBI's [Contoso Data Generator V2 ready-to-use data](https://github.com/sql-bi/Contoso-Data-Generator-V2-Data) (MIT), re-exported with DuckDB.

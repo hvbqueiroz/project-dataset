@@ -1,4 +1,4 @@
-﻿# Builds site\data\datasets.js from:
+# Builds site\data\datasets.js from:
 #   - the anonymous Blob listing of https://projectdataset.blob.core.windows.net/datasets (file sizes)
 #   - sql\polybase\results\02-azuresql.out (column types inferred by PolyBase on Azure SQL Database)
 #   - the dataset metadata below (descriptions, row counts from the manifests, relationships)
@@ -62,8 +62,9 @@ $meta = [ordered]@{
     licenseStatus = 'ok'
     sizes = @([ordered]@{ id = 'base'; label = 'Base sample (about 24 MB as Parquet)' })
     manifest = 'wwi/base/manifest.json'
-    tested = $false
-    joinCheck = 'Not tested with PolyBase yet.'
+    tested = $true
+    joinCheck = ''
+    notes = 'Known limits (tested 2026-12-28): the Border columns of application_countries and application_stateprovinces hold WKT text up to 449 KB. PolyBase infers varchar(8000) for text, so reading them fails with error 16507 (data would be truncated). Leave them out, or declare them as varchar(max) in a WITH clause (not tested yet). In CSV, application_systemparameters has one row whose ApplicationSettings value spans several lines; use the Parquet or Delta copy for that table.'
   }
 }
 $meta.tpch.tested = $true; $meta.contoso.tested = $true
@@ -133,7 +134,7 @@ $datasets = foreach ($d in $meta.Values) {
   }
   [ordered]@{
     id = $d.id; title = $d.title; domain = $d.domain; summary = $d.summary; source = $d.source
-    license = $d.license; licenseStatus = $d.licenseStatus; sizes = $d.sizes; joinCheck = $d.joinCheck
+    license = $d.license; licenseStatus = $d.licenseStatus; sizes = $d.sizes; joinCheck = $d.joinCheck; notes = $d.notes
     tested = [bool]$d.tested; typeSource = $(if ($d.manifest) { 'manifest' } else { 'polybase' })
     tables = @($tables)
     relationships = @($d.relationships | ForEach-Object { [ordered]@{ from = $_[0]; fromCols = $_[1]; to = $_[2]; toCols = $_[3] } })

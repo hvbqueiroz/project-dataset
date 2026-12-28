@@ -24,6 +24,7 @@ window.PD_DATA = {
                                        }
                                    ],
                          "joinCheck":  "All 8 tables joined: 600,572 rows (one per line item) on SQL Server 2025 and Azure SQL Database.",
+                         "notes":  null,
                          "tested":  true,
                          "typeSource":  "polybase",
                          "tables":  [
@@ -434,6 +435,7 @@ window.PD_DATA = {
                                        }
                                    ],
                          "joinCheck":  "All 8 tables joined: 2,349,091 sales lines, 1,192,822 with equal exchange rates, on SQL Server 2025 and Azure SQL Database. Note: currencyexchange.Exchange and sales.ExchangeRate are not interchangeable.",
+                         "notes":  null,
                          "tested":  true,
                          "typeSource":  "polybase",
                          "tables":  [
@@ -995,8 +997,9 @@ window.PD_DATA = {
                                            "label":  "Base sample (about 24 MB as Parquet)"
                                        }
                                    ],
-                         "joinCheck":  "Not tested with PolyBase yet.",
-                         "tested":  false,
+                         "joinCheck":  "",
+                         "notes":  "Known limits (tested 2026-12-28): the Border columns of application_countries and application_stateprovinces hold WKT text up to 449 KB. PolyBase infers varchar(8000) for text, so reading them fails with error 16507 (data would be truncated). Leave them out, or declare them as varchar(max) in a WITH clause (not tested yet). In CSV, application_systemparameters has one row whose ApplicationSettings value spans several lines; use the Parquet or Delta copy for that table.",
+                         "tested":  true,
                          "typeSource":  "manifest",
                          "tables":  [
                                         {
