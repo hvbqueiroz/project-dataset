@@ -64,7 +64,7 @@ $meta = [ordered]@{
     manifest = 'wwi/base/manifest.json'
     tested = $true
     joinCheck = ''
-    notes = 'Known limits (tested 2026-12-28): the Border columns of application_countries and application_stateprovinces hold WKT text up to 449 KB. PolyBase infers varchar(8000) for text, so reading them fails with error 16507 (data would be truncated). Leave them out, or declare them as varchar(max) in a WITH clause (not tested yet). In CSV, application_systemparameters has one row whose ApplicationSettings value spans several lines; use the Parquet or Delta copy for that table.'
+    notes = 'Known limits (tested 2026-12-28): the Border columns of application_countries and application_stateprovinces hold WKT text up to 449 KB. PolyBase infers varchar(8000) for text, so reading them fails with error 16507 (data would be truncated). Fix (tested on both platforms): declare them in a WITH clause, for example WITH (CountryID int, Border varchar(max)), or leave them out. In CSV, application_systemparameters has one row whose ApplicationSettings value spans several lines; use the Parquet or Delta copy for that table.'
   }
 }
 $meta.tpch.tested = $true; $meta.contoso.tested = $true

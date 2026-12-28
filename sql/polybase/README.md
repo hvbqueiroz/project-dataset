@@ -34,3 +34,6 @@ In `02`, both datasets' joins read the required Parquet view columns into sessio
 | Azure SQL Database 12.0.2000.8 | 64/64 PASS | **0/64** for an Entra user without a storage role (error 4860); **64/64** with Storage Blob Data Reader (no credential needed: Entra pass-through) | All PASS |
 
 Contoso Delta (`timestampNtz`) passed on both platforms through `abs://`. Outputs are in `results\`; details on the website's [What works where](https://hvbqueiroz.github.io/project-dataset/compatibility.html) page.
+
+## 03-wwi-varchar-max.sql
+Text values over 8,000 bytes fail with error 16507 when PolyBase infers `varchar(8000)`. Declaring the column as `varchar(max)` in a `WITH` clause fixes it: tested 2026-12-28 on SQL Server 2025 and Azure SQL Database, Parquet and Delta, with full values returned (WWI country borders, up to 448,816 bytes). Outputs: `results\03-*-wwi-varchar.out`.
