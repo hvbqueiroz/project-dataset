@@ -9,6 +9,8 @@ Related, multi-table datasets (whole databases, not single files) in **CSV, Parq
 | TPC-H, scale factor 0.1 | 8 | `tpch/sf0.1/<format>/<table>/` |
 | Contoso, 1M orders | 8 | `contoso/1m/<format>/<table>/` |
 | Wide World Importers (Microsoft sample) | 31 | `wwi/base/<format>/<table>/` |
+| Finance and trading (synthetic) | 6 | `finance/small/<format>/<table>/` |
+| Manufacturing IoT (synthetic) | 6 | `iot/small/<format>/<table>/` |
 
 Storage: `https://projectdataset.blob.core.windows.net/datasets` (anonymous read and list).
 

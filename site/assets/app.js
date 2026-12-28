@@ -321,7 +321,7 @@
     var ok = '<span class="pill ok">Works</span>', no = '<span class="pill bad">Not supported</span>';
     el.innerHTML =
       '<h1>What works where</h1><p class="lead">Every published table was read through PolyBase on both platforms, with row counts checked against the generator. ' +
-            'TPC-H and Contoso tested 2026-12-27, Wide World Importers 2026-12-28.</p>' +
+            'TPC-H and Contoso tested 2026-12-27; Wide World Importers, Finance and IoT 2026-12-28.</p>' +
       '<h2>Formats, through Azure Blob Storage (<code>abs://</code>)</h2>' +
       '<table class="matrix"><thead><tr><th>Format</th><th>SQL Server 2025</th><th>Azure SQL Database</th></tr></thead><tbody>' +
       row('Parquet', ok, ok) +
@@ -330,7 +330,7 @@
       row('JSON (newline-delimited, read as text + <code>OPENJSON</code>)', ok, ok) +
       row('Iceberg', no, no) +
       '</tbody></table>' +
-      '<p>TPC-H and Contoso: 16 tables &times; 4 formats = 64 checks per platform, all passed. Wide World Importers: 31 tables &times; 4 formats = 124 checks per platform, 119 passed and 5 warnings, 0 failures (see below). CSV and JSON were checked as whole lines; typed CSV and JSON queries on the dataset pages are not tested yet. ' +
+      '<p>TPC-H and Contoso: 16 tables &times; 4 formats = 64 checks per platform, all passed. Wide World Importers: 31 tables &times; 4 formats = 124 checks per platform, 119 passed and 5 warnings, 0 failures (see below). Finance and IoT: 12 tables &times; 4 formats = 48 checks per platform, all passed; the slowest was reading all 16.6 million IoT readings as JSON (about 65 seconds on both platforms). CSV and JSON were checked as whole lines; typed CSV and JSON queries on the dataset pages are not tested yet. ' +
       'Delta: Azure SQL Database documents Delta 1.0, but also read the Contoso tables that use the newer <code>timestampNtz</code> table feature.</p>' +
       '<h2>Known limits</h2><ul>' +
       '<li><strong>Text longer than 8,000 bytes.</strong> PolyBase infers <code>varchar(8000)</code> for Parquet and Delta text. A value longer than that fails with error 16507 (data would be truncated) instead of being cut off. Fix: declare the column as <code>varchar(max)</code> in a <code>WITH</code> clause, for example <code>WITH (CountryID int, Border varchar(max))</code>. Tested 2026-12-28 on both platforms, Parquet and Delta: full values returned (up to 448,816 bytes). Seen with Wide World Importers country and state borders (WKT up to 449 KB).</li>' +
