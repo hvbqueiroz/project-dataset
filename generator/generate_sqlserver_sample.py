@@ -1,4 +1,4 @@
-"""Export Microsoft and classic SQL Server sample databases to CSV, Parquet, JSON, Delta and Iceberg.
+"""Export SQL Server sample databases (currently Wide World Importers) to CSV, Parquet, JSON, Delta and Iceberg.
 
 Each sample is loaded into a local SQL Server (restore a .bak, or run the official
 install script), every user table is read with Microsoft's mssql-python driver, and
@@ -9,11 +9,10 @@ Layout: <out>/<sample>/base/<format>/<schema>_<table>/...  plus manifest.json
 (tables in `dbo` drop the schema prefix).
 
 Usage:
-    python generate_sqlserver_sample.py --sample northwind --server "localhost\\SQLEXPRESS" --out .\\data
+    python generate_sqlserver_sample.py --sample wwi --server "localhost\\SQLEXPRESS" --out .\\data
 
-Safety: restored samples use a `PD_src_` database name. Script-based samples create
-their own fixed database name (Northwind, pubs, Chinook, sakila); the script stops if
-that database already exists. Databases created here are dropped after the export
+Safety: restored samples use a `PD_src_` database name, and the script stops if that
+database already exists. Databases created here are dropped after the export
 unless --keep-source is given.
 """
 
@@ -41,39 +40,6 @@ SAMPLES = {
         "urls": [f"{MS}/wide-world-importers-v1.0/WideWorldImporters-Full.bak"],
         "title": "Wide World Importers (OLTP)",
         "license": "MIT, Copyright (c) Microsoft Corporation. https://github.com/microsoft/sql-server-samples",
-    },
-    "adventureworks": {
-        "kind": "restore", "db": "PD_src_AdventureWorks2022",
-        "urls": [f"{MS}/adventureworks/AdventureWorks2022.bak"],
-        "title": "AdventureWorks 2022 (OLTP)",
-        "license": "MIT, Copyright (c) Microsoft Corporation. https://github.com/microsoft/sql-server-samples",
-    },
-    "northwind": {
-        "kind": "script", "db": "Northwind", "create_db": True,
-        "urls": [f"{RAW_MS}/northwind-pubs/instnwnd.sql"],
-        "title": "Northwind",
-        "license": "MIT, Copyright (c) Microsoft Corporation. Script header: Copyright Microsoft, Inc. 1994 - 2000.",
-    },
-    "pubs": {
-        "kind": "script", "db": "pubs", "create_db": False,
-        "urls": [f"{RAW_MS}/northwind-pubs/instpubs.sql"],
-        "title": "pubs",
-        "license": "MIT, Copyright (c) Microsoft Corporation. Script header: Copyright Microsoft, Inc. 1994 - 2000.",
-    },
-    "chinook": {
-        "kind": "script", "db": "Chinook", "create_db": False,
-        "urls": ["https://github.com/lerocha/chinook-database/releases/download/v1.4.5/Chinook_SqlServer.sql"],
-        "title": "Chinook 1.4.5",
-        "license": "MIT, Copyright (c) 2008-2024 Luis Rocha. https://github.com/lerocha/chinook-database",
-    },
-    "sakila": {
-        "kind": "script", "db": "sakila", "create_db": False,
-        "urls": [
-            "https://raw.githubusercontent.com/jOOQ/sakila/main/sql-server-sakila-db/sql-server-sakila-schema.sql",
-            "https://raw.githubusercontent.com/jOOQ/sakila/main/sql-server-sakila-db/sql-server-sakila-insert-data.sql",
-        ],
-        "title": "Sakila (SQL Server port by jOOQ)",
-        "license": "BSD. Sakila Copyright (c) 2006, 2024, Oracle and/or its affiliates; SQL Server port https://github.com/jOOQ/sakila (BSD-2-Clause).",
     },
 }
 
