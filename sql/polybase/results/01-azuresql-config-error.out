@@ -1,0 +1,2 @@
+Msg 40510, Level 16, State 1, Server freesqlhs, Line 8
+Statement 'CONFIG' is not supported in this version of SQL Server.

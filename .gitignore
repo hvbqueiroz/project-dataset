@@ -1,0 +1,10 @@
+# Internal working notes: kept local, not published
+docs/
+generator/AGENTS.md
+generator/tasks/
+
+# Generated data and local environments
+data/
+.venv/
+__pycache__/
+*.pyc

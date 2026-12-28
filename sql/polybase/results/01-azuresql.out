@@ -1,0 +1,251 @@
+pd_abs contoso csv currencyexchange done
+pd_abs contoso csv customer done
+pd_abs contoso csv date done
+pd_abs contoso csv orderrows done
+pd_abs contoso csv orders done
+pd_abs contoso csv product done
+pd_abs contoso csv sales done
+pd_abs contoso csv store done
+pd_abs contoso delta currencyexchange done
+pd_abs contoso delta customer done
+pd_abs contoso delta date done
+pd_abs contoso delta orderrows done
+pd_abs contoso delta orders done
+pd_abs contoso delta product done
+pd_abs contoso delta sales done
+pd_abs contoso delta store done
+pd_abs contoso json currencyexchange done
+pd_abs contoso json customer done
+pd_abs contoso json date done
+pd_abs contoso json orderrows done
+pd_abs contoso json orders done
+pd_abs contoso json product done
+pd_abs contoso json sales done
+pd_abs contoso json store done
+pd_abs contoso parquet currencyexchange done
+pd_abs contoso parquet customer done
+pd_abs contoso parquet date done
+pd_abs contoso parquet orderrows done
+pd_abs contoso parquet orders done
+pd_abs contoso parquet product done
+pd_abs contoso parquet sales done
+pd_abs contoso parquet store done
+pd_abs tpch csv customer done
+pd_abs tpch csv lineitem done
+pd_abs tpch csv nation done
+pd_abs tpch csv orders done
+pd_abs tpch csv part done
+pd_abs tpch csv partsupp done
+pd_abs tpch csv region done
+pd_abs tpch csv supplier done
+pd_abs tpch delta customer done
+pd_abs tpch delta lineitem done
+pd_abs tpch delta nation done
+pd_abs tpch delta orders done
+pd_abs tpch delta part done
+pd_abs tpch delta partsupp done
+pd_abs tpch delta region done
+pd_abs tpch delta supplier done
+pd_abs tpch json customer done
+pd_abs tpch json lineitem done
+pd_abs tpch json nation done
+pd_abs tpch json orders done
+pd_abs tpch json part done
+pd_abs tpch json partsupp done
+pd_abs tpch json region done
+pd_abs tpch json supplier done
+pd_abs tpch parquet customer done
+pd_abs tpch parquet lineitem done
+pd_abs tpch parquet nation done
+pd_abs tpch parquet orders done
+pd_abs tpch parquet part done
+pd_abs tpch parquet partsupp done
+pd_abs tpch parquet region done
+pd_abs tpch parquet supplier done
+pd_adls contoso csv currencyexchange done
+pd_adls contoso csv customer done
+pd_adls contoso csv date done
+pd_adls contoso csv orderrows done
+pd_adls contoso csv orders done
+pd_adls contoso csv product done
+pd_adls contoso csv sales done
+pd_adls contoso csv store done
+pd_adls contoso delta currencyexchange done
+pd_adls contoso delta customer done
+pd_adls contoso delta date done
+pd_adls contoso delta orderrows done
+pd_adls contoso delta orders done
+pd_adls contoso delta product done
+pd_adls contoso delta sales done
+pd_adls contoso delta store done
+pd_adls contoso json currencyexchange done
+pd_adls contoso json customer done
+pd_adls contoso json date done
+pd_adls contoso json orderrows done
+pd_adls contoso json orders done
+pd_adls contoso json product done
+pd_adls contoso json sales done
+pd_adls contoso json store done
+pd_adls contoso parquet currencyexchange done
+pd_adls contoso parquet customer done
+pd_adls contoso parquet date done
+pd_adls contoso parquet orderrows done
+pd_adls contoso parquet orders done
+pd_adls contoso parquet product done
+pd_adls contoso parquet sales done
+pd_adls contoso parquet store done
+pd_adls tpch csv customer done
+pd_adls tpch csv lineitem done
+pd_adls tpch csv nation done
+pd_adls tpch csv orders done
+pd_adls tpch csv part done
+pd_adls tpch csv partsupp done
+pd_adls tpch csv region done
+pd_adls tpch csv supplier done
+pd_adls tpch delta customer done
+pd_adls tpch delta lineitem done
+pd_adls tpch delta nation done
+pd_adls tpch delta orders done
+pd_adls tpch delta part done
+pd_adls tpch delta partsupp done
+pd_adls tpch delta region done
+pd_adls tpch delta supplier done
+pd_adls tpch json customer done
+pd_adls tpch json lineitem done
+pd_adls tpch json nation done
+pd_adls tpch json orders done
+pd_adls tpch json part done
+pd_adls tpch json partsupp done
+pd_adls tpch json region done
+pd_adls tpch json supplier done
+pd_adls tpch parquet customer done
+pd_adls tpch parquet lineitem done
+pd_adls tpch parquet nation done
+pd_adls tpch parquet orders done
+pd_adls tpch parquet part done
+pd_adls tpch parquet partsupp done
+pd_adls tpch parquet region done
+pd_adls tpch parquet supplier done
+platform|data_source|dataset|table_name|csv|parquet|json|delta
+--------|-----------|-------|----------|---|-------|----|-----
+Azure SQL Database|pd_abs|contoso|currencyexchange|PASS|PASS|PASS|PASS
+Azure SQL Database|pd_abs|contoso|customer|PASS|PASS|PASS|PASS
+Azure SQL Database|pd_abs|contoso|date|PASS|PASS|PASS|PASS
+Azure SQL Database|pd_abs|contoso|orderrows|PASS|PASS|PASS|PASS
+Azure SQL Database|pd_abs|contoso|orders|PASS|PASS|PASS|PASS
+Azure SQL Database|pd_abs|contoso|product|PASS|PASS|PASS|PASS
+Azure SQL Database|pd_abs|contoso|sales|PASS|PASS|PASS|PASS
+Azure SQL Database|pd_abs|contoso|store|PASS|PASS|PASS|PASS
+Azure SQL Database|pd_abs|tpch|customer|PASS|PASS|PASS|PASS
+Azure SQL Database|pd_abs|tpch|lineitem|PASS|PASS|PASS|PASS
+Azure SQL Database|pd_abs|tpch|nation|PASS|PASS|PASS|PASS
+Azure SQL Database|pd_abs|tpch|orders|PASS|PASS|PASS|PASS
+Azure SQL Database|pd_abs|tpch|part|PASS|PASS|PASS|PASS
+Azure SQL Database|pd_abs|tpch|partsupp|PASS|PASS|PASS|PASS
+Azure SQL Database|pd_abs|tpch|region|PASS|PASS|PASS|PASS
+Azure SQL Database|pd_abs|tpch|supplier|PASS|PASS|PASS|PASS
+Azure SQL Database|pd_adls|contoso|currencyexchange|FAIL|FAIL|FAIL|FAIL
+Azure SQL Database|pd_adls|contoso|customer|FAIL|FAIL|FAIL|FAIL
+Azure SQL Database|pd_adls|contoso|date|FAIL|FAIL|FAIL|FAIL
+Azure SQL Database|pd_adls|contoso|orderrows|FAIL|FAIL|FAIL|FAIL
+Azure SQL Database|pd_adls|contoso|orders|FAIL|FAIL|FAIL|FAIL
+Azure SQL Database|pd_adls|contoso|product|FAIL|FAIL|FAIL|FAIL
+Azure SQL Database|pd_adls|contoso|sales|FAIL|FAIL|FAIL|FAIL
+Azure SQL Database|pd_adls|contoso|store|FAIL|FAIL|FAIL|FAIL
+Azure SQL Database|pd_adls|tpch|customer|FAIL|FAIL|FAIL|FAIL
+Azure SQL Database|pd_adls|tpch|lineitem|FAIL|FAIL|FAIL|FAIL
+Azure SQL Database|pd_adls|tpch|nation|FAIL|FAIL|FAIL|FAIL
+Azure SQL Database|pd_adls|tpch|orders|FAIL|FAIL|FAIL|FAIL
+Azure SQL Database|pd_adls|tpch|part|FAIL|FAIL|FAIL|FAIL
+Azure SQL Database|pd_adls|tpch|partsupp|FAIL|FAIL|FAIL|FAIL
+Azure SQL Database|pd_adls|tpch|region|FAIL|FAIL|FAIL|FAIL
+Azure SQL Database|pd_adls|tpch|supplier|FAIL|FAIL|FAIL|FAIL
+
+Warning: Null value is eliminated by an aggregate or other SET operation.
+platform|data_source|dataset|file_format|tables|pass|total_seconds
+--------|-----------|-------|-----------|------|----|-------------
+Azure SQL Database|pd_abs|contoso|csv|8|8|7.351000
+Azure SQL Database|pd_abs|contoso|delta|8|8|1.671000
+Azure SQL Database|pd_abs|contoso|json|8|8|33.256000
+Azure SQL Database|pd_abs|contoso|parquet|8|8|0.648000
+Azure SQL Database|pd_abs|tpch|csv|8|8|3.778000
+Azure SQL Database|pd_abs|tpch|delta|8|8|1.500000
+Azure SQL Database|pd_abs|tpch|json|8|8|8.878000
+Azure SQL Database|pd_abs|tpch|parquet|8|8|0.652000
+Azure SQL Database|pd_adls|contoso|csv|8|0|NULL
+Azure SQL Database|pd_adls|contoso|delta|8|0|NULL
+Azure SQL Database|pd_adls|contoso|json|8|0|NULL
+Azure SQL Database|pd_adls|contoso|parquet|8|0|NULL
+Azure SQL Database|pd_adls|tpch|csv|8|0|NULL
+Azure SQL Database|pd_adls|tpch|delta|8|0|NULL
+Azure SQL Database|pd_adls|tpch|json|8|0|NULL
+Azure SQL Database|pd_adls|tpch|parquet|8|0|NULL
+
+Warning: Null value is eliminated by an aggregate or other SET operation.
+data_source|dataset|file_format|error|tables
+-----------|-------|-----------|-----|------
+pd_adls|contoso|csv|4860: Cannot bulk load. The file "contoso/1m/csv/currencyexchange/*.csv" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|currencyexchange
+pd_adls|contoso|csv|4860: Cannot bulk load. The file "contoso/1m/csv/customer/*.csv" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|customer
+pd_adls|contoso|csv|4860: Cannot bulk load. The file "contoso/1m/csv/date/*.csv" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|date
+pd_adls|contoso|csv|4860: Cannot bulk load. The file "contoso/1m/csv/orderrows/*.csv" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|orderrows
+pd_adls|contoso|csv|4860: Cannot bulk load. The file "contoso/1m/csv/orders/*.csv" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|orders
+pd_adls|contoso|csv|4860: Cannot bulk load. The file "contoso/1m/csv/product/*.csv" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|product
+pd_adls|contoso|csv|4860: Cannot bulk load. The file "contoso/1m/csv/sales/*.csv" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|sales
+pd_adls|contoso|csv|4860: Cannot bulk load. The file "contoso/1m/csv/store/*.csv" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|store
+pd_adls|contoso|delta|4860: Cannot bulk load. The file "adls://projectdataset.dfs.core.windows.net/datasets/contoso/1m/delta/currencyexchange/_delta_log/*.*" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|currencyexchange
+pd_adls|contoso|delta|4860: Cannot bulk load. The file "adls://projectdataset.dfs.core.windows.net/datasets/contoso/1m/delta/customer/_delta_log/*.*" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|customer
+pd_adls|contoso|delta|4860: Cannot bulk load. The file "adls://projectdataset.dfs.core.windows.net/datasets/contoso/1m/delta/date/_delta_log/*.*" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|date
+pd_adls|contoso|delta|4860: Cannot bulk load. The file "adls://projectdataset.dfs.core.windows.net/datasets/contoso/1m/delta/orderrows/_delta_log/*.*" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|orderrows
+pd_adls|contoso|delta|4860: Cannot bulk load. The file "adls://projectdataset.dfs.core.windows.net/datasets/contoso/1m/delta/orders/_delta_log/*.*" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|orders
+pd_adls|contoso|delta|4860: Cannot bulk load. The file "adls://projectdataset.dfs.core.windows.net/datasets/contoso/1m/delta/product/_delta_log/*.*" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|product
+pd_adls|contoso|delta|4860: Cannot bulk load. The file "adls://projectdataset.dfs.core.windows.net/datasets/contoso/1m/delta/sales/_delta_log/*.*" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|sales
+pd_adls|contoso|delta|4860: Cannot bulk load. The file "adls://projectdataset.dfs.core.windows.net/datasets/contoso/1m/delta/store/_delta_log/*.*" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|store
+pd_adls|contoso|json|4860: Cannot bulk load. The file "contoso/1m/json/currencyexchange/*.json" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|currencyexchange
+pd_adls|contoso|json|4860: Cannot bulk load. The file "contoso/1m/json/customer/*.json" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|customer
+pd_adls|contoso|json|4860: Cannot bulk load. The file "contoso/1m/json/date/*.json" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|date
+pd_adls|contoso|json|4860: Cannot bulk load. The file "contoso/1m/json/orderrows/*.json" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|orderrows
+pd_adls|contoso|json|4860: Cannot bulk load. The file "contoso/1m/json/orders/*.json" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|orders
+pd_adls|contoso|json|4860: Cannot bulk load. The file "contoso/1m/json/product/*.json" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|product
+pd_adls|contoso|json|4860: Cannot bulk load. The file "contoso/1m/json/sales/*.json" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|sales
+pd_adls|contoso|json|4860: Cannot bulk load. The file "contoso/1m/json/store/*.json" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|store
+pd_adls|contoso|parquet|4860: Cannot bulk load. The file "contoso/1m/parquet/currencyexchange/*.parquet" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|currencyexchange
+pd_adls|contoso|parquet|4860: Cannot bulk load. The file "contoso/1m/parquet/customer/*.parquet" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|customer
+pd_adls|contoso|parquet|4860: Cannot bulk load. The file "contoso/1m/parquet/date/*.parquet" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|date
+pd_adls|contoso|parquet|4860: Cannot bulk load. The file "contoso/1m/parquet/orderrows/*.parquet" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|orderrows
+pd_adls|contoso|parquet|4860: Cannot bulk load. The file "contoso/1m/parquet/orders/*.parquet" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|orders
+pd_adls|contoso|parquet|4860: Cannot bulk load. The file "contoso/1m/parquet/product/*.parquet" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|product
+pd_adls|contoso|parquet|4860: Cannot bulk load. The file "contoso/1m/parquet/sales/*.parquet" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|sales
+pd_adls|contoso|parquet|4860: Cannot bulk load. The file "contoso/1m/parquet/store/*.parquet" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|store
+pd_adls|tpch|csv|4860: Cannot bulk load. The file "tpch/sf0.1/csv/customer/*.csv" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|customer
+pd_adls|tpch|csv|4860: Cannot bulk load. The file "tpch/sf0.1/csv/lineitem/*.csv" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|lineitem
+pd_adls|tpch|csv|4860: Cannot bulk load. The file "tpch/sf0.1/csv/nation/*.csv" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|nation
+pd_adls|tpch|csv|4860: Cannot bulk load. The file "tpch/sf0.1/csv/orders/*.csv" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|orders
+pd_adls|tpch|csv|4860: Cannot bulk load. The file "tpch/sf0.1/csv/part/*.csv" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|part
+pd_adls|tpch|csv|4860: Cannot bulk load. The file "tpch/sf0.1/csv/partsupp/*.csv" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|partsupp
+pd_adls|tpch|csv|4860: Cannot bulk load. The file "tpch/sf0.1/csv/region/*.csv" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|region
+pd_adls|tpch|csv|4860: Cannot bulk load. The file "tpch/sf0.1/csv/supplier/*.csv" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|supplier
+pd_adls|tpch|delta|4860: Cannot bulk load. The file "adls://projectdataset.dfs.core.windows.net/datasets/tpch/sf0.1/delta/customer/_delta_log/*.*" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|customer
+pd_adls|tpch|delta|4860: Cannot bulk load. The file "adls://projectdataset.dfs.core.windows.net/datasets/tpch/sf0.1/delta/lineitem/_delta_log/*.*" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|lineitem
+pd_adls|tpch|delta|4860: Cannot bulk load. The file "adls://projectdataset.dfs.core.windows.net/datasets/tpch/sf0.1/delta/nation/_delta_log/*.*" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|nation
+pd_adls|tpch|delta|4860: Cannot bulk load. The file "adls://projectdataset.dfs.core.windows.net/datasets/tpch/sf0.1/delta/orders/_delta_log/*.*" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|orders
+pd_adls|tpch|delta|4860: Cannot bulk load. The file "adls://projectdataset.dfs.core.windows.net/datasets/tpch/sf0.1/delta/part/_delta_log/*.*" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|part
+pd_adls|tpch|delta|4860: Cannot bulk load. The file "adls://projectdataset.dfs.core.windows.net/datasets/tpch/sf0.1/delta/partsupp/_delta_log/*.*" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|partsupp
+pd_adls|tpch|delta|4860: Cannot bulk load. The file "adls://projectdataset.dfs.core.windows.net/datasets/tpch/sf0.1/delta/region/_delta_log/*.*" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|region
+pd_adls|tpch|delta|4860: Cannot bulk load. The file "adls://projectdataset.dfs.core.windows.net/datasets/tpch/sf0.1/delta/supplier/_delta_log/*.*" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|supplier
+pd_adls|tpch|json|4860: Cannot bulk load. The file "tpch/sf0.1/json/customer/*.json" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|customer
+pd_adls|tpch|json|4860: Cannot bulk load. The file "tpch/sf0.1/json/lineitem/*.json" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|lineitem
+pd_adls|tpch|json|4860: Cannot bulk load. The file "tpch/sf0.1/json/nation/*.json" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|nation
+pd_adls|tpch|json|4860: Cannot bulk load. The file "tpch/sf0.1/json/orders/*.json" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|orders
+pd_adls|tpch|json|4860: Cannot bulk load. The file "tpch/sf0.1/json/part/*.json" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|part
+pd_adls|tpch|json|4860: Cannot bulk load. The file "tpch/sf0.1/json/partsupp/*.json" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|partsupp
+pd_adls|tpch|json|4860: Cannot bulk load. The file "tpch/sf0.1/json/region/*.json" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|region
+pd_adls|tpch|json|4860: Cannot bulk load. The file "tpch/sf0.1/json/supplier/*.json" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|supplier
+pd_adls|tpch|parquet|4860: Cannot bulk load. The file "tpch/sf0.1/parquet/customer/*.parquet" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|customer
+pd_adls|tpch|parquet|4860: Cannot bulk load. The file "tpch/sf0.1/parquet/lineitem/*.parquet" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|lineitem
+pd_adls|tpch|parquet|4860: Cannot bulk load. The file "tpch/sf0.1/parquet/nation/*.parquet" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|nation
+pd_adls|tpch|parquet|4860: Cannot bulk load. The file "tpch/sf0.1/parquet/orders/*.parquet" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|orders
+pd_adls|tpch|parquet|4860: Cannot bulk load. The file "tpch/sf0.1/parquet/part/*.parquet" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|part
+pd_adls|tpch|parquet|4860: Cannot bulk load. The file "tpch/sf0.1/parquet/partsupp/*.parquet" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|partsupp
+pd_adls|tpch|parquet|4860: Cannot bulk load. The file "tpch/sf0.1/parquet/region/*.parquet" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|region
+pd_adls|tpch|parquet|4860: Cannot bulk load. The file "tpch/sf0.1/parquet/supplier/*.parquet" does not exist or you don't have file access rights. For more information, see https://go.microsoft.com/fwlink/?LinkId=2374938.|supplier
+

@@ -1,0 +1,50 @@
+﻿
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 1343 ms,  elapsed time = 2052 ms.
+
+ SQL Server Execution Times:
+   CPU time = 157 ms,  elapsed time = 642 ms.
+
+ SQL Server Execution Times:
+   CPU time = 375 ms,  elapsed time = 881 ms.
+
+ SQL Server Execution Times:
+   CPU time = 15 ms,  elapsed time = 250 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 183 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 185 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 190 ms.
+
+ SQL Server Execution Times:
+   CPU time = 141 ms,  elapsed time = 388 ms.
+stage_ms
+--------
+4786
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 3156 ms, elapsed time = 3181 ms.
+contoso_matched_sales_lines|equal_rates|expected_lines|expected_equal_rates
+---------------------------|-----------|--------------|--------------------
+2349091|1192822|2349091|1192822
+
+ SQL Server Execution Times:
+   CPU time = 10125 ms,  elapsed time = 10910 ms.
+join_ms
+-------
+14092
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.

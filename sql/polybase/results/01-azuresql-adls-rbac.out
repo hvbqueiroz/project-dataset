@@ -1,0 +1,98 @@
+pd_adls contoso csv currencyexchange done
+pd_adls contoso csv customer done
+pd_adls contoso csv date done
+pd_adls contoso csv orderrows done
+pd_adls contoso csv orders done
+pd_adls contoso csv product done
+pd_adls contoso csv sales done
+pd_adls contoso csv store done
+pd_adls contoso delta currencyexchange done
+pd_adls contoso delta customer done
+pd_adls contoso delta date done
+pd_adls contoso delta orderrows done
+pd_adls contoso delta orders done
+pd_adls contoso delta product done
+pd_adls contoso delta sales done
+pd_adls contoso delta store done
+pd_adls contoso json currencyexchange done
+pd_adls contoso json customer done
+pd_adls contoso json date done
+pd_adls contoso json orderrows done
+pd_adls contoso json orders done
+pd_adls contoso json product done
+pd_adls contoso json sales done
+pd_adls contoso json store done
+pd_adls contoso parquet currencyexchange done
+pd_adls contoso parquet customer done
+pd_adls contoso parquet date done
+pd_adls contoso parquet orderrows done
+pd_adls contoso parquet orders done
+pd_adls contoso parquet product done
+pd_adls contoso parquet sales done
+pd_adls contoso parquet store done
+pd_adls tpch csv customer done
+pd_adls tpch csv lineitem done
+pd_adls tpch csv nation done
+pd_adls tpch csv orders done
+pd_adls tpch csv part done
+pd_adls tpch csv partsupp done
+pd_adls tpch csv region done
+pd_adls tpch csv supplier done
+pd_adls tpch delta customer done
+pd_adls tpch delta lineitem done
+pd_adls tpch delta nation done
+pd_adls tpch delta orders done
+pd_adls tpch delta part done
+pd_adls tpch delta partsupp done
+pd_adls tpch delta region done
+pd_adls tpch delta supplier done
+pd_adls tpch json customer done
+pd_adls tpch json lineitem done
+pd_adls tpch json nation done
+pd_adls tpch json orders done
+pd_adls tpch json part done
+pd_adls tpch json partsupp done
+pd_adls tpch json region done
+pd_adls tpch json supplier done
+pd_adls tpch parquet customer done
+pd_adls tpch parquet lineitem done
+pd_adls tpch parquet nation done
+pd_adls tpch parquet orders done
+pd_adls tpch parquet part done
+pd_adls tpch parquet partsupp done
+pd_adls tpch parquet region done
+pd_adls tpch parquet supplier done
+platform|data_source|dataset|table_name|csv|parquet|json|delta
+--------|-----------|-------|----------|---|-------|----|-----
+Azure SQL Database|pd_adls|contoso|currencyexchange|PASS|PASS|PASS|PASS
+Azure SQL Database|pd_adls|contoso|customer|PASS|PASS|PASS|PASS
+Azure SQL Database|pd_adls|contoso|date|PASS|PASS|PASS|PASS
+Azure SQL Database|pd_adls|contoso|orderrows|PASS|PASS|PASS|PASS
+Azure SQL Database|pd_adls|contoso|orders|PASS|PASS|PASS|PASS
+Azure SQL Database|pd_adls|contoso|product|PASS|PASS|PASS|PASS
+Azure SQL Database|pd_adls|contoso|sales|PASS|PASS|PASS|PASS
+Azure SQL Database|pd_adls|contoso|store|PASS|PASS|PASS|PASS
+Azure SQL Database|pd_adls|tpch|customer|PASS|PASS|PASS|PASS
+Azure SQL Database|pd_adls|tpch|lineitem|PASS|PASS|PASS|PASS
+Azure SQL Database|pd_adls|tpch|nation|PASS|PASS|PASS|PASS
+Azure SQL Database|pd_adls|tpch|orders|PASS|PASS|PASS|PASS
+Azure SQL Database|pd_adls|tpch|part|PASS|PASS|PASS|PASS
+Azure SQL Database|pd_adls|tpch|partsupp|PASS|PASS|PASS|PASS
+Azure SQL Database|pd_adls|tpch|region|PASS|PASS|PASS|PASS
+Azure SQL Database|pd_adls|tpch|supplier|PASS|PASS|PASS|PASS
+
+Warning: Null value is eliminated by an aggregate or other SET operation.
+platform|data_source|dataset|file_format|tables|pass|total_seconds
+--------|-----------|-------|-----------|------|----|-------------
+Azure SQL Database|pd_adls|contoso|csv|8|8|8.364000
+Azure SQL Database|pd_adls|contoso|delta|8|8|1.816000
+Azure SQL Database|pd_adls|contoso|json|8|8|35.344000
+Azure SQL Database|pd_adls|contoso|parquet|8|8|0.947000
+Azure SQL Database|pd_adls|tpch|csv|8|8|3.920000
+Azure SQL Database|pd_adls|tpch|delta|8|8|1.751000
+Azure SQL Database|pd_adls|tpch|json|8|8|9.103000
+Azure SQL Database|pd_adls|tpch|parquet|8|8|0.869000
+
+data_source|dataset|file_format|error|tables
+-----------|-------|-----------|-----|------
+
