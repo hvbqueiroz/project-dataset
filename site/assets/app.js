@@ -226,7 +226,7 @@
       ], 'sqlserver') +
       snippet('2. First query', querySql(first, first.sizes[0].id, nation, 'parquet'), 'tested') +
       '<div class="notice info">Running in Azure? The storage is in <strong>' + esc(D.storage.region) +
-      '</strong>; databases in the same region read it fastest. Iceberg copies exist but aren\'t published yet: PolyBase doesn\'t read Iceberg. ' +
+      '</strong>; databases in the same region read it fastest. ' +
       'See <a href="compatibility.html">what works where</a>.</div>';
   }
 
@@ -328,7 +328,6 @@
       row('Delta', ok + ' incl. <code>timestampNtz</code>', ok + ' incl. <code>timestampNtz</code>') +
       row('CSV', ok, ok) +
       row('JSON (newline-delimited, read as text + <code>OPENJSON</code>)', ok, ok) +
-      row('Iceberg', no, no) +
       '</tbody></table>' +
       '<p>TPC-H and Contoso: 16 tables &times; 4 formats = 64 checks per platform, all passed. Wide World Importers: 31 tables &times; 4 formats = 124 checks per platform, 119 passed and 5 warnings, 0 failures (see below). Finance and IoT: 12 tables &times; 4 formats = 48 checks per platform, all passed; the slowest was reading all 16.6 million IoT readings as JSON (about 65 seconds on both platforms). CSV and JSON were checked as whole lines; typed CSV and JSON queries on the dataset pages are not tested yet. ' +
       'Delta: Azure SQL Database documents Delta 1.0, but also read the Contoso tables that use the newer <code>timestampNtz</code> table feature.</p>' +
