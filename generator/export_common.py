@@ -32,15 +32,22 @@ def q(name: str) -> str:
     return '"' + name.replace('"', '""') + '"'
 
 
-def export_duckdb_formats(con, root: Path, tables: list[str], formats: list[str]) -> None:
+def export_duckdb_formats(con, root: Path, tables: list[str], formats: list[str], *,
+                          split_parquet: bool = False) -> None:
     for t in tables:
         for fmt in [f for f in formats if f in _DUCKDB_OPTS]:
             d = root / fmt / t
             d.mkdir(parents=True, exist_ok=True)
-            con.execute(f"COPY {q(t)} TO '{(d / f'{t}.{fmt}').as_posix()}' ({_DUCKDB_OPTS[fmt]})")
+            options = _DUCKDB_OPTS[fmt]
+            if split_parquet and fmt == "parquet":
+                path = d
+                options += ", FILE_SIZE_BYTES '256MB', FILENAME_PATTERN 'part_{i}'"
+            else:
+                path = d / f"{t}.{fmt}"
+            con.execute(f"COPY {q(t)} TO '{path.as_posix()}' ({options})")
 
 
-def export_delta(con, root: Path, tables: list[str]) -> None:
+def export_delta(con, root: Path, tables: list[str], *, stream: bool = False) -> None:
     from deltalake import write_deltalake
 
     for t in tables:
@@ -48,7 +55,12 @@ def export_delta(con, root: Path, tables: list[str]) -> None:
         if d.exists():
             shutil.rmtree(d)
         d.mkdir(parents=True)
-        write_deltalake(str(d), con.sql(f"SELECT * FROM {q(t)}").fetch_arrow_table(), mode="overwrite")
+        query = con.sql(f"SELECT * FROM {q(t)}")
+        if stream:
+            write_deltalake(str(d), query.to_arrow_reader(batch_size=65_536),
+                            mode="overwrite", target_file_size=256 * 1024**2)
+        else:
+            write_deltalake(str(d), query.fetch_arrow_table(), mode="overwrite")
 
 
 def export_iceberg(con, root: Path, tables: list[str], namespace: str) -> None:
@@ -90,7 +102,9 @@ def verify_copy(source: Path, dest: Path) -> None:
 
 
 def validate(con, root: Path, dest: Path, tables: list[str], formats: list[str], namespace: str) -> dict:
-    con.execute("INSTALL delta; LOAD delta; INSTALL iceberg; LOAD iceberg;")
+    for extension in ("delta", "iceberg"):
+        if extension in formats:
+            con.execute(f"INSTALL {extension}; LOAD {extension};")
     results: dict = {}
     for t in tables:
         expected = con.execute(f"SELECT count(*) FROM {q(t)}").fetchone()[0]
@@ -128,16 +142,16 @@ def folder_size(p: Path) -> int:
 
 
 def publish(con, *, work_root: Path, dest: Path, tables: list[str], formats: list[str],
-            namespace: str, manifest_extra: dict) -> dict:
+            namespace: str, manifest_extra: dict, large_tables: bool = False) -> dict:
     """Export, copy to dest, validate and write manifest.json. Returns the manifest."""
     work_path, dest_path = work_root.resolve(), dest.resolve()
     if work_path.is_relative_to(dest_path) or dest_path.is_relative_to(work_path):
         raise ValueError("work and destination directories must not overlap")
     work_root.mkdir(parents=True, exist_ok=True)
 
-    export_duckdb_formats(con, work_root, tables, formats)
+    export_duckdb_formats(con, work_root, tables, formats, split_parquet=large_tables)
     if "delta" in formats:
-        export_delta(con, work_root, tables)
+        export_delta(con, work_root, tables, stream=large_tables)
 
     if dest.exists():
         shutil.rmtree(dest)

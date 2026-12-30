@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import date, timedelta
 from math import sqrt
 
-from synthetic_common import generate, parser, positive_int, relationship
+from synthetic_common import KEY_BATCH_ROWS, generate, parser, positive_int, relationship
 
 END_EXCLUSIVE = date(2027, 1, 1)
 KEYS = {
@@ -133,13 +133,16 @@ def build_dimensions(con, args, start, slots, step_us):
 
 
 def build_readings(con, args, start, slots, step_us):
-    con.execute("""
-        CREATE TABLE reading AS
+    large = args.size == "large"
+    batch_size = max(1, KEY_BATCH_ROWS // slots) if large else args.devices
+    filter_devices = "WHERE device_id >= ? AND device_id < ?" if large else ""
+    readings = f"""
         WITH model_range AS MATERIALIZED (
             SELECT device_id, active_slots, site_id, firmware_version,
                    normal_min::DOUBLE AS lo, normal_max::DOUBLE AS hi
             FROM device JOIN device_window USING (device_id, site_id, model_id)
             JOIN device_model USING (model_id)
+            {filter_devices}
         ), samples AS MATERIALIZED (
             SELECT device_id, site_id, firmware_version, lo, hi, slot,
                    random() AS band, random() AS noise, random() AS quality_sample,
@@ -157,20 +160,30 @@ def build_readings(con, args, start, slots, step_us):
                 END)::DECIMAL(18,4) AS value,
                CASE WHEN band < 0.005 THEN 'bad'
                     WHEN quality_sample < 0.015 THEN 'suspect' ELSE 'good' END AS quality,
-               battery_pct, printf('{"rssi":%d,"fw":"%s","tags":["line-%d"]}',
+               battery_pct, printf('{{"rssi":%d,"fw":"%s","tags":["line-%d"]}}',
                                     rssi, firmware_version, 1 + (device_id - 1) % 8) AS payload
         FROM samples ORDER BY device_id, reading_ts
-    """, [slots, slots, args.seed, start, step_us, args.interval_seconds])
-    con.execute("""
-        CREATE TEMP TABLE reading_gap AS
+    """
+    gaps = f"""
         WITH following AS (
             SELECT device_id, reading_ts,
                    lead(reading_ts) OVER (PARTITION BY device_id ORDER BY reading_ts) AS next_reading
             FROM reading
+            {filter_devices}
         )
         SELECT device_id, reading_ts FROM following
         WHERE date_diff('second', reading_ts, next_reading) > ?
-    """, [args.interval_seconds])
+    """
+    for batch, first in enumerate(range(1, args.devices + 1, batch_size)):
+        upper = min(first + batch_size, args.devices + 1)
+        bounds = [first, upper] if large else []
+        readings_target = "INSERT INTO reading" if batch else "CREATE TABLE reading AS"
+        gaps_target = "INSERT INTO reading_gap" if batch else "CREATE TEMP TABLE reading_gap AS"
+        con.execute(f"{readings_target} {readings}",
+                    [*bounds, slots, slots, args.seed, start, step_us, args.interval_seconds])
+        con.execute(f"{gaps_target} {gaps}", [*bounds, args.interval_seconds])
+        if large and (batch % 20 == 19 or upper > args.devices):
+            print(f"iot: generated readings and located gaps for {upper - 1:,}/{args.devices:,} devices.", flush=True)
 
 
 def build_events(con, start, step_us):
