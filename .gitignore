@@ -9,3 +9,6 @@ generator/tasks/
 .venv/
 __pycache__/
 *.pyc
+# Server run logs and Azure run records (contain private paths)
+sql/polybase/results/*.log
+sql/polybase/results/azure-*.json

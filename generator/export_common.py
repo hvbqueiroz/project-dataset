@@ -1,8 +1,8 @@
 """Shared export and validation for Project Dataset generators.
 
 Every generator loads its tables into a DuckDB connection, then calls `publish()`,
-which writes CSV, Parquet, JSON, Delta and Iceberg, validates row counts by reading
-every format back, and writes manifest.json.
+which writes CSV, Parquet, JSON, Delta and Iceberg, validates counts and content
+by reading every format back, and writes manifest.json.
 
 Layout: <dest>/<format>/<table>/...  plus <dest>/manifest.json
 
@@ -32,6 +32,14 @@ def q(name: str) -> str:
     return '"' + name.replace('"', '""') + '"'
 
 
+def s(text: str) -> str:
+    return "'" + text.replace("'", "''") + "'"
+
+
+def describe(con, table):
+    return [(column, ty) for column, ty, *_ in con.execute(f"DESCRIBE {q(table)}").fetchall()]
+
+
 def export_duckdb_formats(con, root: Path, tables: list[str], formats: list[str], *,
                           split_parquet: bool = False) -> None:
     for t in tables:
@@ -44,7 +52,18 @@ def export_duckdb_formats(con, root: Path, tables: list[str], formats: list[str]
                 options += ", FILE_SIZE_BYTES '256MB', FILENAME_PATTERN 'part_{i}'"
             else:
                 path = d / f"{t}.{fmt}"
-            con.execute(f"COPY {q(t)} TO '{path.as_posix()}' ({options})")
+            source = q(t)
+            if fmt in {"csv", "json"}:
+                # CSV uses bare hex accepted by SQL Server's CSV bulk parser.
+                encoder = "hex" if fmt == "csv" else "to_base64"
+                columns = describe(con, t)
+                if any(ty == "BLOB" or (fmt == "csv" and ty == "BOOLEAN") for _, ty in columns):
+                    source = "(SELECT " + ", ".join(
+                        f"{encoder}({q(n)}) AS {q(n)}" if ty == "BLOB" else
+                        f"CAST({q(n)} AS INTEGER) AS {q(n)}" if fmt == "csv" and ty == "BOOLEAN" else q(n)
+                        for n, ty in columns
+                    ) + f" FROM {source})"
+            con.execute(f"COPY {source} TO {s(path.as_posix())} ({options})")
 
 
 def export_delta(con, root: Path, tables: list[str], *, stream: bool = False) -> None:
@@ -63,21 +82,23 @@ def export_delta(con, root: Path, tables: list[str], *, stream: bool = False) ->
             write_deltalake(str(d), query.fetch_arrow_table(), mode="overwrite")
 
 
-def export_iceberg(con, root: Path, tables: list[str], namespace: str) -> None:
-    # Iceberg metadata stores absolute file paths, so the table only works at the
-    # location it was written to. Write it at the final location.
+def iceberg_catalog(wh: Path):
     from pyiceberg.catalog.sql import SqlCatalog
     from sqlalchemy.engine import URL
 
+    return SqlCatalog(
+        "local", uri=URL.create("sqlite", database=str(wh / "catalog.db")).render_as_string(),
+        warehouse=wh.as_posix(),
+    )
+
+
+def export_iceberg(con, root: Path, tables: list[str], namespace: str) -> None:
+    # Iceberg metadata stores absolute file paths. Write at the final location.
     wh = (root / "iceberg").absolute()
     if wh.exists():
         shutil.rmtree(wh)
     wh.mkdir(parents=True)
-    catalog = SqlCatalog(
-        "local",
-        uri=URL.create("sqlite", database=str(wh / "catalog.db")).render_as_string(),
-        warehouse=wh.as_posix(),
-    )
+    catalog = iceberg_catalog(wh)
     try:
         catalog.create_namespace(namespace, {"location": (wh / f"{namespace}.db").as_posix()})
         for t in tables:
@@ -101,40 +122,77 @@ def verify_copy(source: Path, dest: Path) -> None:
                 raise ValueError(f"Copied file differs from the source: {dest / name}")
 
 
-def validate(con, root: Path, dest: Path, tables: list[str], formats: list[str], namespace: str) -> dict:
-    for extension in ("delta", "iceberg"):
-        if extension in formats:
-            con.execute(f"INSTALL {extension}; LOAD {extension};")
-    results: dict = {}
+def table_checksum(con, relation, columns, parameters=(), text_format=None):
+    """Count plus sum of unsigned row hashes; preserve NULLs, duplicates and types."""
+    project = []
+    for column, ty in columns:
+        col = q(column)
+        if ty == "BLOB" and text_format:
+            decoder = "unhex" if text_format == "csv" else "from_base64"
+            project.append(f"{decoder}({col})")
+        else:
+            project.append(f"CAST({col} AS {ty})")
+    count, checksum = con.execute(
+        f"SELECT count(*), coalesce(sum(hash({', '.join(project)})::HUGEINT), 0) FROM {relation}",
+        parameters,
+    ).fetchall()[0]
+    return count, str(checksum)
+
+
+def iceberg_checksum(con, root: Path, namespace: str, table: str, columns):
+    # DuckDB's Iceberg extension can lose the UNC prefix inside Avro manifests.
+    # Let the catalog resolve the files, then hash the typed Arrow stream in DuckDB.
+    catalog = iceberg_catalog((root / "iceberg").absolute())
+    try:
+        reader = catalog.load_table(f"{namespace}.{table}").scan().to_arrow_batch_reader()
+        con.register("_iceberg_readback", reader)
+        try:
+            return table_checksum(con, "_iceberg_readback", columns)
+        finally:
+            con.unregister("_iceberg_readback")
+    finally:
+        catalog.close()
+
+
+def validate(con, root: Path, dest: Path, tables: list[str], formats: list[str], namespace: str):
+    if "delta" in formats:
+        con.execute("INSTALL delta; LOAD delta;")
+    results, checksums = {}, {}
     for t in tables:
-        expected = con.execute(f"SELECT count(*) FROM {q(t)}").fetchone()[0]
+        columns = describe(con, t)
+        expected, digest = table_checksum(con, q(t), columns)
         row: dict = {"expected_rows": expected}
+        content = {"expected": digest, "formats": {}}
+        types = "{" + ", ".join(f"{s(n)}: {s('VARCHAR' if ty == 'BLOB' else ty)}" for n, ty in columns) + "}"
         for fmt in formats:
             folder = dest / fmt / t
             try:
                 if fmt == "iceberg":
-                    meta = sorted((dest / "iceberg" / f"{namespace}.db" / t / "metadata").glob("*.metadata.json"))
-                    reader, path = "iceberg_scan(?)", meta[-1].as_posix()
+                    got, actual = iceberg_checksum(con, dest, namespace, t, columns)
                 elif fmt == "delta":
                     # DuckDB's Delta kernel cannot open Windows UNC table URLs.
                     if folder.absolute().drive.startswith("\\\\"):
                         staged = root / fmt / t
                         verify_copy(staged, folder)
                         folder = staged
-                    reader, path = "delta_scan(?)", folder.as_posix()
+                    got, actual = table_checksum(con, "delta_scan(?)", columns, (folder.as_posix(),))
                 else:
                     reader = {
-                        "csv": "read_csv(?, header=true)",
+                        "csv": (f"read_csv(?, columns={types}, header=true, auto_detect=false, "
+                                "delim=',', quote='\"', escape='\"', allow_quoted_nulls=false)"),
                         "parquet": "read_parquet(?)",
-                        "json": "read_json(?)",
+                        "json": f"read_json(?, columns={types}, format='newline_delimited')",
                     }[fmt]
                     path = [p.as_posix() for p in sorted(folder.glob(f"*.{fmt}"))]
-                got = con.execute(f"SELECT count(*) FROM {reader}", [path]).fetchone()[0]
-                row[fmt] = {"rows": got, "ok": got == expected}
+                    got, actual = table_checksum(con, reader, columns, (path,),
+                                                 text_format=fmt if fmt in {"csv", "json"} else None)
+                content["formats"][fmt] = actual
+                row[fmt] = {"rows": got, "ok": got == expected and actual == digest}
             except Exception as e:  # record, don't stop: the manifest is the test report
                 row[fmt] = {"ok": False, "error": str(e)[:300]}
         results[t] = row
-    return results
+        checksums[t] = content
+    return results, checksums
 
 
 def folder_size(p: Path) -> int:
@@ -159,11 +217,12 @@ def publish(con, *, work_root: Path, dest: Path, tables: list[str], formats: lis
     if "iceberg" in formats:
         export_iceberg(con, dest, tables, namespace)
 
-    checks = validate(con, work_root, dest, tables, formats, namespace)
+    checks, checksums = validate(con, work_root, dest, tables, formats, namespace)
     manifest = {
         **manifest_extra,
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "versions": {pkg: version(pkg) for pkg in ("duckdb", "deltalake", "pyiceberg", "pyarrow")},
+        "versions": {pkg: version(pkg) for pkg in ("duckdb", "deltalake", "pyiceberg", "pyarrow",
+                                                   "py7zr", "mssql-python", "holidays")},
         "tables": tables,
         "schema": {
             t: [{"column": c, "type": ty} for c, ty, *_ in con.execute(f"DESCRIBE {q(t)}").fetchall()]
@@ -171,6 +230,8 @@ def publish(con, *, work_root: Path, dest: Path, tables: list[str], formats: lis
         },
         "bytes_per_format": {f: folder_size(dest / f) for f in formats},
         "validation": checks,
+        "content_checksum_algorithm": "DuckDB sum(hash(typed columns in schema order)::HUGEINT), empty sum 0",
+        "content_checksums": checksums,
         "all_ok": all(v.get("ok") for row in checks.values() for v in row.values() if isinstance(v, dict)),
     }
     (dest / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")

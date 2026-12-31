@@ -46,6 +46,12 @@ def seed_database(con, seed: int) -> None:
     # One DuckDB worker keeps the seeded random streams independent of scheduling.
     con.execute("SET threads = 1")
     con.execute("SELECT setseed(?)", [2 * seed / (2**32 - 1) - 1])
+    con.execute(f"""
+        CREATE TEMP MACRO uniform_at(a, b, salt) AS
+            ((hash(hash({seed}, a, b, salt)) % 9007199254740991)::DOUBLE + 0.5) / 9007199254740992.0;
+        CREATE TEMP MACRO normal_at(a, b, salt) AS
+            sqrt(-2 * ln(uniform_at(a, b, salt || ':r'))) * cos(2 * pi() * uniform_at(a, b, salt || ':angle'));
+    """)
 
 
 def relationship(name, child, child_columns, parent, parent_columns):
