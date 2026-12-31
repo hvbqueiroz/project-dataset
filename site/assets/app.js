@@ -4,6 +4,14 @@
   var SRC = 'ProjectDataset';
   var FORMATS = ['parquet', 'delta', 'csv', 'json'];
   var FORMAT_LABEL = { parquet: 'Parquet', delta: 'Delta', csv: 'CSV', json: 'JSON (newline-delimited)' };
+  // Plain-language reasons for errors seen by the PolyBase test harness.
+  var ERROR_REASON = {
+    '16507': 'a text value is longer than the varchar(8000) PolyBase infers',
+    '4863': 'a text value is longer than the declared column type',
+    '4864': 'the CSV holds true/false, which doesn\'t load into bit; a data fix is in progress',
+    '13612': 'the JSON holds binary data that isn\'t base64; a data fix is in progress',
+    '2714': 'the object already exists'
+  };
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -40,16 +48,31 @@
 
   function path(d, size, fmt, t) { return d.id + '/' + size + '/' + fmt + '/' + t + '/'; }
 
+  function hasLong(t) { return (t.columns || []).some(function (c) { return c.long; }); }
+
+  // Explicit column list for Parquet/Delta, used only for tables with text longer than 8,000 bytes.
+  function withList(t) {
+    var cols = t.columns || [];
+    var width = Math.max.apply(null, cols.map(function (c) { return q(c.name).length; }).concat([4]));
+    return ' WITH (\n' + cols.map(function (c) {
+      return '    ' + q(c.name) + new Array(width - q(c.name).length + 2).join(' ') + c.type;
+    }).join(',\n') + '\n)';
+  }
+
   function querySql(d, size, t, fmt) {
     var p = path(d, size, fmt, t.name);
     var cols = t.columns || [];
+    var long = hasLong(t);
     if (fmt === 'parquet') {
-      return 'SELECT TOP (100) *\nFROM OPENROWSET(\n    BULK \'' + p + '*.parquet\',\n    DATA_SOURCE = \'' + SRC +
-        '\',\n    FORMAT = \'PARQUET\') AS r;';
+      return (long ? '-- Long text: declare the columns so Border is read as varchar(max).\n' : '') +
+        'SELECT TOP (100) *\nFROM OPENROWSET(\n    BULK \'' + p + '*.parquet\',\n    DATA_SOURCE = \'' + SRC +
+        '\',\n    FORMAT = \'PARQUET\')' + (long ? withList(t) : '') + ' AS r;';
     }
     if (fmt === 'delta') {
-      return '-- BULK points at the Delta table folder.\nSELECT TOP (100) *\nFROM OPENROWSET(\n    BULK \'' + p +
-        '\',\n    DATA_SOURCE = \'' + SRC + '\',\n    FORMAT = \'DELTA\') AS r;';
+      return '-- BULK points at the Delta table folder.\n' +
+        (long ? '-- Long text: declare the columns so Border is read as varchar(max).\n' : '') +
+        'SELECT TOP (100) *\nFROM OPENROWSET(\n    BULK \'' + p +
+        '\',\n    DATA_SOURCE = \'' + SRC + '\',\n    FORMAT = \'DELTA\')' + (long ? withList(t) : '') + ' AS r;';
     }
     var width = Math.max.apply(null, cols.map(function (c) { return q(c.name).length; }).concat([4]));
     function pad(s) { return s + new Array(width - s.length + 2).join(' '); }
@@ -70,14 +93,15 @@
   }
 
   function viewsSql(d, size) {
-    var out = ['CREATE SCHEMA ' + q(d.id) + ';', 'GO', ''];
+    var out = ['-- Creates the schema only if it doesn\'t exist, so the script can be rerun.',
+      'IF SCHEMA_ID(N\'' + d.id + '\') IS NULL EXEC (N\'CREATE SCHEMA ' + q(d.id) + '\');', 'GO', ''];
     d.tables.forEach(function (t) {
       out.push(
         'CREATE OR ALTER VIEW ' + q(d.id) + '.' + q(t.name) + ' AS',
         'SELECT * FROM OPENROWSET(',
         '    BULK \'' + path(d, size, 'parquet', t.name) + '*.parquet\',',
         '    DATA_SOURCE = \'' + SRC + '\',',
-        '    FORMAT = \'PARQUET\') AS r;',
+        '    FORMAT = \'PARQUET\')' + (hasLong(t) ? withList(t) : '') + ' AS r;',
         'GO');
     });
     return out.join('\n');
@@ -154,10 +178,22 @@
   };
 
   // ---- UI helpers -------------------------------------------------------------
+  // status: 'tested' | 'untested' | {status, error, failedOn, changed} from build-data.ps1
   function snippet(label, sql, status) {
-    var badge = status === 'tested' ? '<span class="pill ok">Tested on both platforms</span>'
-      : status === 'untested' ? '<span class="pill warn">Not tested yet</span>' : '';
-    return '<div class="snippet"><div class="label">' + esc(label) + ' ' + badge + '</div>' +
+    var s = typeof status === 'string' ? { status: status } : (status || {});
+    var badge = '', note = '';
+    if (s.status === 'tested') {
+      badge = '<span class="pill ok">Tested on both platforms</span>';
+    } else if (s.status === 'failed') {
+      var on = (s.failedOn || []).map(function (p) { return p === 'azuresql' ? 'Azure SQL Database' : 'SQL Server 2025'; }).join(' and ');
+      badge = '<span class="pill bad">Fails: error ' + esc(s.error) + '</span>';
+      note = '<p class="notice">This exact SQL failed in our tests' + (on ? ' on ' + esc(on) : '') + ' with error ' + esc(s.error) +
+        (ERROR_REASON[s.error] ? ': ' + esc(ERROR_REASON[s.error]) : '') + '.</p>';
+    } else if (s.status === 'untested') {
+      badge = '<span class="pill warn">Not tested yet</span>';
+      if (s.changed) { note = '<p class="notice">Rewritten after a test failure (declares long text as varchar(max)). The new version hasn\'t been retested yet.</p>'; }
+    }
+    return note + '<div class="snippet"><div class="label">' + esc(label) + ' ' + badge + '</div>' +
       '<button type="button" data-copy>Copy</button><pre><code>' + esc(sql) + '</code></pre></div>';
   }
 
@@ -237,7 +273,6 @@
     document.title = d.title + ' | Project Dataset';
     var size = d.sizes[0].id;
     var totals = datasetTotals(d);
-    var st = d.tested ? 'tested' : 'untested';
 
     var sizeRows = FORMATS.map(function (f) {
       return '<tr><td>' + FORMAT_LABEL[f] + '</td><td class="num">' + fmtBytes(totals[f]) + '</td><td><code>' +
@@ -286,10 +321,10 @@
 
       '<h2>3. Turn it into a database</h2><p>One view per table over Parquet. After this, query <code>' + esc(d.id) +
       '.' + esc(d.tables[0].name) + '</code> like a local table.</p>' +
-      snippet('Views', viewsSql(d, size), st) +
+      snippet('Views', viewsSql(d, size), d.viewsStatus || 'untested') +
 
       (JOINS[d.id] ? '<h2>4. Join all ' + d.tables.length + ' tables</h2><p>' + esc(d.joinCheck) + '</p>' +
-        snippet('Join check and example query (needs step 3)', JOINS[d.id].join('\n'), st) : '') +
+        snippet('Join check and example query (needs step 3)', JOINS[d.id].join('\n'), d.joinsStatus || 'untested') : '') +
 
       '<h2>Tables</h2>' + tableDetails +
       '<h2>Relationships</h2><table><thead><tr><th>Table</th><th>Columns</th><th></th><th>References</th><th>Columns</th></tr></thead><tbody>' +
@@ -303,11 +338,8 @@
       var current = document.querySelector('[data-tabs="fmt"] [aria-selected="true"]');
       var sel = current ? current.getAttribute('data-key') : 'parquet';
       document.getElementById('queryTabs').innerHTML = tabs('fmt', FORMATS.map(function (f) {
-        var tested = d.tested && (f === 'parquet' || f === 'delta');
-        var note = tested || !d.tested ? '' : '<p class="notice">Typed ' + FORMAT_LABEL[f] +
-          ' reads like this haven\'t been tested yet. The test suite read every ' + FORMAT_LABEL[f] +
-          ' file successfully with exact row counts, but as whole lines rather than typed columns.</p>';
-        return { key: f, label: FORMAT_LABEL[f] + ' (' + fmtBytes(t.bytes[f]) + ')', html: note + snippet(t.name + ' as ' + FORMAT_LABEL[f], querySql(d, size, t, f), tested ? 'tested' : 'untested') };
+        var status = (t.tests && t.tests[f]) || 'untested';
+        return { key: f, label: FORMAT_LABEL[f] + ' (' + fmtBytes(t.bytes[f]) + ')', html: snippet(t.name + ' as ' + FORMAT_LABEL[f], querySql(d, size, t, f), status) };
       }), sel);
     }
     pick.addEventListener('change', renderQueries);

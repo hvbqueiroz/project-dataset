@@ -1,0 +1,28 @@
+dataset,query,mode,status,seconds,staging_seconds,result_rows,hash_match,error
+tpch,Q01,direct,pass,28.090143,,7,true,
+tpch,Q02,direct,timeout,600.096443,,,,Driver Error: Timeout expired; DDBC Error: [Microsoft]Query timeout expired
+tpch,Q02,staged,pass,1.095199,3.269083,125,true,
+tpch,Q03,direct,pass,109.060667,,12,true,
+tpch,Q04,direct,pass,35.848203,,84,true,
+tpch,Q05,direct,pass,30.837999,,400,true,
+tpch,Q06,direct,pass,5.626839,,9,true,
+tpch,Q07,direct,pass,66.563871,,25,true,
+tpch,Q08,direct,pass,136.430634,,5,true,
+contoso,Q01,direct,pass,135.715656,,40,true,
+contoso,Q02,direct,timeout,600.392642,,,,Driver Error: Timeout expired; DDBC Error: [Microsoft]Query timeout expired
+contoso,Q02,staged,pass,2.018015,4.640231,88,true,
+contoso,Q03,direct,pass,158.719303,,15,true,
+contoso,Q04,direct,pass,5.487152,,116,true,
+contoso,Q05,direct,pass,37.113626,,928,true,
+contoso,Q06,direct,pass,18.887580,,9,true,
+contoso,Q07,direct,pass,66.237604,,9,true,
+contoso,Q08,direct,pass,113.036163,,5,true,
+wwi,Q01,direct,pass,402.760426,,5,true,
+wwi,Q02,direct,timeout,600.582223,,,,Driver Error: Timeout expired; DDBC Error: [Microsoft]Query timeout expired
+wwi,Q02,staged,pass,0.511410,4.403864,18,true,
+wwi,Q03,direct,pass,5.339195,,4,true,
+wwi,Q04,direct,pass,27.282336,,1069,true,
+wwi,Q05,direct,pass,50.425966,,41,true,
+wwi,Q06,direct,pass,22.993792,,20,true,
+wwi,Q07,direct,pass,6.384782,,42,true,
+wwi,Q08,direct,pass,13.303360,,7,true,

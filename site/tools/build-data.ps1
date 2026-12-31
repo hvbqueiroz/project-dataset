@@ -51,6 +51,7 @@ $meta = [ordered]@{
       @('sales', 'OrderDate, CurrencyCode', 'currencyexchange', 'Date, FromCurrency (ToCurrency = ''USD'')')
     )
     joinCheck = 'All 8 tables joined: 2,349,091 sales lines, 1,192,822 with equal exchange rates, on SQL Server 2025 and Azure SQL Database. Note: currencyexchange.Exchange and sales.ExchangeRate are not interchangeable.'
+    notes = 'Known limit (tested 2026-12-30): in CSV, empty strings read as NULL, so customer.Company, product.WeightUnit and store.Status have more NULLs in CSV than in Parquet, Delta or JSON.'
   }
   # Datasets with a `manifest` take their tables, row counts, column types and
   # relationships from the published manifest.json instead of the lists above.
@@ -64,7 +65,10 @@ $meta = [ordered]@{
     manifest = 'wwi/base/manifest.json'
     tested = $true
     joinCheck = ''
-    notes = 'Known limits (tested 2026-12-28): the Border columns of application_countries and application_stateprovinces hold WKT text up to 449 KB. PolyBase infers varchar(8000) for text, so reading them fails with error 16507 (data would be truncated). Fix (tested on both platforms): declare them in a WITH clause, for example WITH (CountryID int, Border varchar(max)), or leave them out. In CSV, application_systemparameters has one row whose ApplicationSettings value spans several lines; use the Parquet or Delta copy for that table.'
+    notes = 'Known limits (tested 2026-12-30): the Border columns of application_countries and application_stateprovinces hold WKT text up to 449 KB. PolyBase infers varchar(8000), so a plain SELECT * fails with error 16507, and a JSON read declared varchar(8000) silently cuts the text short with no error. The SQL below declares them varchar(max). In CSV, true/false values fail to load into bit (error 4864) and binary columns aren''t readable; a data fix is in progress. Empty strings in CSV read as NULL. In CSV, application_systemparameters has one row whose ApplicationSettings value spans several lines; use the Parquet or Delta copy for that table.'
+    # Text columns longer than 8,000 bytes (task 17 evidence: errors 16507 and 4863, and
+    # silent truncation in JSON). The site declares them varchar(max) in every snippet.
+    longText = @{ application_countries = @('Border'); application_stateprovinces = @('Border') }
   }
       finance = [ordered]@{
         id = 'finance'; title = 'Finance and trading'; domain = 'Capital markets'
@@ -137,6 +141,27 @@ do {
   $marker = $x.EnumerationResults.NextMarker
 } while ($marker)
 
+# Per-snippet evidence from the PolyBase test harness (sql\polybase\harness, task 17):
+# a snippet is "tested" only if it passed on both SQL Server 2025 and Azure SQL Database.
+$evidence = @{}
+foreach ($platform in 'sqlserver', 'azuresql') {
+  $file = Join-Path $root "sql\polybase\results\snippets-$platform.csv"
+  if (-not (Test-Path $file)) { continue }
+  foreach ($e in (Import-Csv $file)) {
+    $k = "$($e.dataset)/$($e.table)/$($e.format)/$($e.snippet)"
+    if (-not $evidence.ContainsKey($k)) { $evidence[$k] = @{} }
+    $evidence[$k][$platform] = $e
+  }
+}
+function Get-Status([string]$key, [bool]$changed) {
+  if ($changed) { return [ordered]@{ status = 'untested'; changed = $true } }
+  $e = $evidence[$key]
+  if (-not $e -or $e.Count -lt 2) { return [ordered]@{ status = 'untested' } }
+  $failedOn = @($e.Keys | Where-Object { $e[$_].status -ne 'pass' } | Sort-Object)
+  if ($failedOn.Count -eq 0) { return [ordered]@{ status = 'tested' } }
+  [ordered]@{ status = 'failed'; error = [string]$e[$failedOn[0]].error_number; failedOn = $failedOn }
+}
+
 $datasets = foreach ($d in $meta.Values) {
   $size = $d.sizes[0].id
   if ($d.manifest) {
@@ -149,15 +174,33 @@ $datasets = foreach ($d in $meta.Values) {
     }
     $d.relationships = @($m.relationships | ForEach-Object { , @($_.from, ($_.from_columns -join ', '), $_.to, ($_.to_columns -join ', ')) })
   }
+  $long = if ($d.longText) { $d.longText } else { @{} }
   $tables = foreach ($t in $d.rows.Keys) {
     $bytes = [ordered]@{}
     foreach ($f in 'parquet', 'delta', 'csv', 'json') { $bytes[$f] = [int64]$sizes["$($d.id)/$size/$f/$t"] }
-    [ordered]@{ name = $t; rows = $d.rows[$t]; bytes = $bytes; columns = @($columns["$($d.id)/$t"]) }
+    $longCols = if ($long.ContainsKey($t)) { @($long[$t]) } else { @() }
+    $cols = @($columns["$($d.id)/$t"] | ForEach-Object {
+      $c = [ordered]@{ name = $_.name; type = $_.type }
+      if ($longCols -contains $_.name) { $c.type = 'varchar(max)'; $c.long = $true }
+      $c
+    })
+    $changed = $longCols.Count -gt 0
+    $tests = [ordered]@{}
+    foreach ($f in 'parquet', 'delta', 'csv', 'json') { $tests[$f] = Get-Status "$($d.id)/$t/$f/querySql" $changed }
+    $tests['view'] = Get-Status "$($d.id)/$t/parquet/viewsSql-read" $changed
+    [ordered]@{ name = $t; rows = $d.rows[$t]; bytes = $bytes; columns = $cols; tests = $tests }
   }
+  # The views snippet now creates the schema only if it's missing (it failed with 2714 when rerun),
+  # so it stays untested until the harness reruns it.
+  $viewStates = @($tables | ForEach-Object { $_.tests.view.status })
+  $viewsStatus = if ($viewStates -contains 'failed') { 'failed' } else { 'untested' }
+  $joinKeys = @($evidence.Keys | Where-Object { $_ -like "$($d.id)/*/parquet/JOINS-*" })
+  $joinsStatus = if ($joinKeys.Count -eq 0) { 'untested' } elseif (@($joinKeys | Where-Object { (Get-Status $_ $false).status -ne 'tested' }).Count) { 'failed' } else { 'tested' }
   [ordered]@{
     id = $d.id; title = $d.title; domain = $d.domain; summary = $d.summary; source = $d.source
     license = $d.license; licenseStatus = $d.licenseStatus; sizes = $d.sizes; joinCheck = $d.joinCheck; notes = $d.notes
     tested = [bool]$d.tested; typeSource = $(if ($d.manifest) { 'manifest' } else { 'polybase' })
+    viewsStatus = $viewsStatus; joinsStatus = $joinsStatus
     tables = @($tables)
     relationships = @($d.relationships | ForEach-Object { [ordered]@{ from = $_[0]; fromCols = $_[1]; to = $_[2]; toCols = $_[3] } })
   }
