@@ -353,7 +353,7 @@
     var ok = '<span class="pill ok">Works</span>', no = '<span class="pill bad">Not supported</span>';
     el.innerHTML =
       '<h1>What works where</h1><p class="lead">Every published table was read through PolyBase on both platforms, with row counts checked against the generator. ' +
-            'TPC-H and Contoso tested 2026-12-27; Wide World Importers, Finance and IoT 2026-12-28.</p>' +
+            'TPC-H and Contoso tested 2026-12-27; Wide World Importers, Finance and IoT 2026-12-28. On 2026-12-31 every SQL snippet on the dataset pages was rerun on both platforms against the current files, and all passed.</p>' +
       '<h2>Formats, through Azure Blob Storage (<code>abs://</code>)</h2>' +
       '<table class="matrix"><thead><tr><th>Format</th><th>SQL Server 2025</th><th>Azure SQL Database</th></tr></thead><tbody>' +
       row('Parquet', ok, ok) +
@@ -361,7 +361,7 @@
       row('CSV', ok, ok) +
       row('JSON (newline-delimited, read as text + <code>OPENJSON</code>)', ok, ok) +
       '</tbody></table>' +
-      '<p>TPC-H and Contoso: 16 tables &times; 4 formats = 64 checks per platform, all passed. Wide World Importers: 31 tables &times; 4 formats = 124 checks per platform, 119 passed and 5 warnings, 0 failures (see below). Finance and IoT: 12 tables &times; 4 formats = 48 checks per platform, all passed; the slowest was reading all 16.6 million IoT readings as JSON (about 65 seconds on both platforms). CSV and JSON were checked as whole lines; typed CSV and JSON queries on the dataset pages are not tested yet. ' +
+      '<p>TPC-H and Contoso: 16 tables &times; 4 formats = 64 checks per platform, all passed. Wide World Importers: 31 tables &times; 4 formats = 124 checks per platform, 119 passed and 5 warnings, 0 failures (see below). Finance and IoT: 12 tables &times; 4 formats = 48 checks per platform, all passed. Typed reads (a column list for CSV, <code>OPENJSON ... WITH</code> for JSON) were compared value by value with DuckDB on 2026-12-31: all matched, except that empty strings in CSV read as NULL. ' +
       'Delta: Azure SQL Database documents Delta 1.0, but also read the Contoso tables that use the newer <code>timestampNtz</code> table feature.</p>' +
       '<h2>Known limits</h2><ul>' +
       '<li><strong>Text longer than 8,000 bytes.</strong> PolyBase infers <code>varchar(8000)</code> for Parquet and Delta text. A value longer than that fails with error 16507 (data would be truncated) instead of being cut off. Fix: declare the column as <code>varchar(max)</code> in a <code>WITH</code> clause, for example <code>WITH (CountryID int, Border varchar(max))</code>. Tested 2026-12-28 on both platforms, Parquet and Delta: full values returned (up to 448,816 bytes). Seen with Wide World Importers country and state borders (WKT up to 449 KB).</li>' +
@@ -375,8 +375,11 @@
       'not anonymously, so public access doesn\'t apply. Use <code>abs://</code> for these public datasets. Being discussed with the product team.</div>' +
       '<h2>Performance note</h2><p>On SQL Server 2025 Express, joining eight PolyBase views directly ran for over 90 minutes. Copying the needed columns ' +
       'into temp tables first took seconds, which is why the join examples stage data. Not yet checked on other editions.</p>' +
+      '<h2>Large files (about 10 GB per dataset)</h2><p>Finance and IoT also have large versions (Parquet and Delta, about 10 GB each; not listed on the dataset pages yet). ' +
+      'Tested 2026-12-31 with 8 analytical queries per dataset and a 30-minute limit per query. SQL Server 2025 Express on a small desktop (Intel Core i5-12500T, 32 GB RAM) answered all 16 directly; the slowest took about 12 minutes. ' +
+      'Azure SQL Database on the free offer answered 6 directly. The other 10 hit the limit: 9 finished after copying the needed columns into tables first, and 1 failed when that copy filled <code>tempdb</code> (error 40544). Every answer matched DuckDB.</p>' +
       '<h2>Test environment</h2><ul><li>SQL Server 2025 Express 17.0.1165.4</li><li>Azure SQL Database 12.0.2000.8 (West US 3)</li>' +
-      '<li>Storage: <code>' + esc(D.storage.blobBase) + '</code>, anonymous read and list</li></ul>';
+      '<li>Latest full rerun: 2026-12-31</li><li>Storage: <code>' + esc(D.storage.blobBase) + '</code>, anonymous read and list</li></ul>';
   }
 
   var main = document.getElementById('app');

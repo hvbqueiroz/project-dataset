@@ -1,0 +1,25 @@
+dataset,query,mode,status,seconds,staging_seconds,result_rows,hash_match,error
+finance,Q01,direct,timeout,1800.139967,,,,Driver Error: Timeout expired; DDBC Error: [Microsoft]Query timeout expired
+finance,Q01,staged,pass,248.644280,476.641398,24,true,
+finance,Q02,direct,timeout,1801.085460,,,,Driver Error: Timeout expired; DDBC Error: [Microsoft]Query timeout expired
+finance,Q02,staged,pass,97.006442,245.890880,234,true,
+finance,Q03,direct,timeout,1801.470448,,,,Driver Error: Timeout expired; DDBC Error: [Microsoft]Query timeout expired
+finance,Q03,staged,pass,81.764308,195.911136,15,true,
+finance,Q04,direct,timeout,1801.188552,,,,Driver Error: Timeout expired; DDBC Error: [Microsoft]Query timeout expired
+finance,Q04,staged,pass,88.587897,241.549942,110,true,
+finance,Q05,direct,pass,9.592389,,110,true,
+finance,Q06,direct,pass,190.292993,,20,true,
+finance,Q07,direct,timeout,1801.198843,,,,Driver Error: Timeout expired; DDBC Error: [Microsoft]Query timeout expired
+finance,Q07,staged,pass,93.187447,176.419044,80,true,
+finance,Q08,direct,timeout,1801.078420,,,,Driver Error: Timeout expired; DDBC Error: [Microsoft]Query timeout expired
+finance,Q08,staged,pass,130.470944,383.610298,16,true,
+iot,Q01,direct,pass,251.496285,,60,true,
+iot,Q02,direct,timeout,1801.547610,,,,Driver Error: Timeout expired; DDBC Error: [Microsoft]Query timeout expired
+iot,Q02,staged,pass,190.346700,690.947345,399,true,
+iot,Q03,direct,pass,25.985284,,12,true,
+iot,Q04,direct,pass,27.891800,,60,true,
+iot,Q05,direct,pass,35.813332,,40,true,
+iot,Q06,direct,pass,368.316826,,25,true,
+iot,Q07,direct,pass,291.054011,,45,true,
+iot,Q08,direct,timeout,1801.917530,,,,Driver Error: Timeout expired; DDBC Error: [Microsoft]Query timeout expired
+iot,Q08,staged,fail,,1062.616007,,,"40544: Driver Error: Syntax error or access violation; DDBC Error: [Microsoft][SQL Server]The database 'tempdb' has reached its size quota. Partition or delete data, drop indexes, or consult the documentation for possible resolutions."

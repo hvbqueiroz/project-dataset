@@ -1,0 +1,19 @@
+dataset,query,mode,status,seconds,staging_seconds,result_rows,hash_match,error
+finance,Q01,direct,pass,272.565202,,24,true,
+finance,Q02,direct,timeout,600.186807,,,,Driver Error: Timeout expired; DDBC Error: [Microsoft]Query timeout expired
+finance,Q02,staged,pass,2.313208,6.973363,232,true,
+finance,Q03,direct,pass,106.576306,,15,true,
+finance,Q04,direct,pass,75.082271,,95,true,
+finance,Q05,direct,pass,10.060586,,110,true,
+finance,Q06,direct,pass,4.884015,,20,true,
+finance,Q07,direct,pass,94.429154,,80,true,
+finance,Q08,direct,pass,523.475149,,16,true,
+iot,Q01,direct,pass,19.365621,,60,true,
+iot,Q02,direct,timeout,600.501376,,,,Driver Error: Timeout expired; DDBC Error: [Microsoft]Query timeout expired
+iot,Q02,staged,pass,2.091263,9.797279,159,true,
+iot,Q03,direct,pass,10.209435,,12,true,
+iot,Q04,direct,pass,8.850849,,60,true,
+iot,Q05,direct,pass,21.777006,,40,true,
+iot,Q06,direct,pass,7.051599,,25,true,
+iot,Q07,direct,pass,18.345857,,45,true,
+iot,Q08,direct,pass,136.226592,,48,true,

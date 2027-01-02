@@ -1,0 +1,10 @@
+dataset,size,table,column,format,with_type,db_collation,status,expected_rows,observed_rows,non_ascii_values,non_ascii_mismatches,other_mismatches,error_number,message,seconds
+wwi,base,sales_invoices,ReturnedDeliveryData,csv,varchar(max),SQL_Latin1_General_CP1_CI_AS,pass,70510,70510,1060,0,0,,,2.721973
+wwi,base,sales_invoices,ReturnedDeliveryData,csv,nvarchar(max),SQL_Latin1_General_CP1_CI_AS,pass,70510,70510,1060,0,0,,,2.663233
+wwi,base,sales_invoices,ReturnedDeliveryData,csv,varchar(max) COLLATE Latin1_General_100_CI_AS_SC_UTF8,SQL_Latin1_General_CP1_CI_AS,pass,70510,70510,1060,0,0,,,2.502891
+synthea,small,patients,FIRST,csv,varchar(max),SQL_Latin1_General_CP1_CI_AS,pass,865,865,16,0,0,,,0.090819
+synthea,small,patients,FIRST,csv,nvarchar(max),SQL_Latin1_General_CP1_CI_AS,pass,865,865,16,0,0,,,0.092877
+synthea,small,patients,FIRST,csv,varchar(max) COLLATE Latin1_General_100_CI_AS_SC_UTF8,SQL_Latin1_General_CP1_CI_AS,pass,865,865,16,0,0,,,0.094630
+synthea,small,patients,LAST,csv,varchar(max),SQL_Latin1_General_CP1_CI_AS,pass,865,865,15,0,0,,,0.093602
+synthea,small,patients,LAST,csv,nvarchar(max),SQL_Latin1_General_CP1_CI_AS,pass,865,865,15,0,0,,,0.087193
+synthea,small,patients,LAST,csv,varchar(max) COLLATE Latin1_General_100_CI_AS_SC_UTF8,SQL_Latin1_General_CP1_CI_AS,pass,865,865,15,0,0,,,0.088285
