@@ -1,0 +1,8 @@
+Azure SQL is resuming; waiting for the database to accept connections.
+Adding approved temporary rule pd-task20-1a627a17fa1f for one IP.
+azuresql: wwi/base, 98 relationships
+azuresql: finance/small, 5 relationships
+azuresql: iot/small, 6 relationships
+Dropped the harness-owned ProjectDataset alias.
+azuresql suites finished; database catalog unchanged.
+Cleanup verified at 2027-01-02 06:30:06.057376+00:00.

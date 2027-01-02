@@ -1,0 +1,16 @@
+{
+  "started": "2027-01-02T06:25:42.535687+00:00",
+  "budget": {
+    "applicable": true,
+    "database": "/subscriptions/947696ab-f8e6-44dc-b1fe-2f13ba03775a/resourceGroups/FreeStuff/providers/Microsoft.Sql/servers/freesqlhs/databases/freedb01",
+    "state": "Online",
+    "meter": {
+      "timestamp": "2027-01-02T06:00:00+00:00",
+      "remaining_vcore_seconds": 96561
+    },
+    "max_vcores": 2.0,
+    "floor_vcore_seconds": 20000,
+    "reserve_seconds": 6720,
+    "run_window_seconds": 31560
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "ended_at": "2027-01-02T06:30:06.057376+00:00",
+  "rule": "pd-task20-1a627a17fa1f",
+  "rule_absent": true,
+  "original_rules_unchanged": true,
+  "database_inventory_unchanged": true,
+  "before_count": 1,
+  "after_count": 1
+}

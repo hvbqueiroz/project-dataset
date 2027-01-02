@@ -1,0 +1,10 @@
+{
+  "expected": {
+    "rows": 20,
+    "sha256": "4c822eca9b7aec2dd558cc21e5effbe3e87c5ce76d622173a55c4aa4453ae59c"
+  },
+  "actual": {
+    "rows": 20,
+    "sha256": "4c822eca9b7aec2dd558cc21e5effbe3e87c5ce76d622173a55c4aa4453ae59c"
+  }
+}

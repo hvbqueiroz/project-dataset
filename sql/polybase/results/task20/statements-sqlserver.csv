@@ -1,0 +1,638 @@
+label,status,error_number,message,seconds
+target,pass,,,0.001013
+catalog inventory,pass,,,0.068564
+session settings,pass,,,0.000558
+check existing PolyBase setting,pass,,,0.004263
+check ProjectDataset source,pass,,,0.001352
+create ProjectDataset source,pass,,,0.000386
+wwi transaction state,pass,,,0.000341
+wwi recover rollback,pass,,,0.000274
+wwi recreate transaction,pass,,,0.000181
+wwi site views 0,pass,,,0.001405
+wwi site views 1,pass,,,0.418164
+wwi site views 2,pass,,,0.054241
+wwi site views 3,pass,,,0.202050
+wwi site views 4,pass,,,0.185194
+wwi site views 5,pass,,,0.250040
+wwi site views 6,pass,,,0.048392
+wwi site views 7,pass,,,0.199676
+wwi site views 8,pass,,,0.182754
+wwi site views 9,pass,,,0.184791
+wwi site views 10,pass,,,0.180195
+wwi site views 11,pass,,,0.183063
+wwi site views 12,pass,,,0.182746
+wwi site views 13,pass,,,0.185179
+wwi site views 14,pass,,,0.192172
+wwi site views 15,pass,,,0.180589
+wwi site views 16,pass,,,0.177552
+wwi site views 17,pass,,,0.180075
+wwi site views 18,pass,,,0.211466
+wwi site views 19,pass,,,0.186075
+wwi site views 20,pass,,,0.181660
+wwi site views 21,pass,,,0.193378
+wwi site views 22,pass,,,0.175495
+wwi site views 23,pass,,,0.176133
+wwi site views 24,pass,,,0.174210
+wwi site views 25,pass,,,0.181960
+wwi site views 26,pass,,,0.179871
+wwi site views 27,pass,,,0.176501
+wwi site views 28,pass,,,0.179871
+wwi site views 29,pass,,,0.179979
+wwi site views 30,pass,,,0.180731
+wwi site views 31,pass,,,0.177827
+wwi relationship 001 stage child,pass,,,0.540701
+wwi relationship 001 stage parent,pass,,,0.534809
+wwi relationship 001 counts,pass,,,0.035502
+wwi transaction state,pass,,,0.000449
+wwi relationship 001 drop staging,pass,,,0.001664
+wwi relationship 002 stage child,pass,,,0.559061
+wwi relationship 002 stage parent,pass,,,0.273859
+wwi relationship 002 counts,pass,,,0.032416
+wwi transaction state,pass,,,0.000452
+wwi relationship 002 drop staging,pass,,,0.001022
+wwi relationship 003 stage child,pass,,,0.269192
+wwi relationship 003 stage parent,pass,,,0.524742
+wwi relationship 003 counts,pass,,,0.031787
+wwi transaction state,pass,,,0.000623
+wwi relationship 003 drop staging,pass,,,0.004690
+wwi relationship 004 stage child,pass,,,0.518039
+wwi relationship 004 stage parent,pass,,,0.539836
+wwi relationship 004 counts,pass,,,0.010115
+wwi transaction state,pass,,,0.000444
+wwi relationship 004 drop staging,pass,,,0.001048
+wwi relationship 005 stage child,pass,,,0.560257
+wwi relationship 005 stage parent,pass,,,0.533451
+wwi relationship 005 counts,pass,,,0.011473
+wwi transaction state,pass,,,0.000482
+wwi relationship 005 drop staging,pass,,,0.001421
+wwi relationship 006 stage child,pass,,,0.538433
+wwi relationship 006 stage parent,pass,,,0.519884
+wwi relationship 006 counts,pass,,,0.013465
+wwi transaction state,pass,,,0.000327
+wwi relationship 006 drop staging,pass,,,0.001084
+wwi relationship 007 stage child,pass,,,0.259953
+wwi relationship 007 stage parent,pass,,,0.516071
+wwi relationship 007 counts,pass,,,0.011330
+wwi transaction state,pass,,,0.000387
+wwi relationship 007 drop staging,pass,,,0.001224
+wwi relationship 008 stage child,pass,,,0.259821
+wwi relationship 008 stage parent,pass,,,0.270788
+wwi relationship 008 counts,pass,,,0.008911
+wwi transaction state,pass,,,0.000345
+wwi relationship 008 drop staging,pass,,,0.000952
+wwi relationship 009 stage child,pass,,,0.515516
+wwi relationship 009 stage parent,pass,,,0.536306
+wwi relationship 009 counts,pass,,,0.016095
+wwi transaction state,pass,,,0.000361
+wwi relationship 009 drop staging,pass,,,0.000950
+wwi relationship 010 stage child,pass,,,0.519757
+wwi relationship 010 stage parent,pass,,,0.592461
+wwi relationship 010 counts,pass,,,0.033214
+wwi transaction state,pass,,,0.000419
+wwi relationship 010 drop staging,pass,,,0.001127
+wwi relationship 011 stage child,pass,,,0.526394
+wwi relationship 011 stage parent,pass,,,0.537984
+wwi relationship 011 counts,pass,,,0.038169
+wwi transaction state,pass,,,0.000336
+wwi relationship 011 drop staging,pass,,,0.001325
+wwi relationship 012 stage child,pass,,,0.534091
+wwi relationship 012 stage parent,pass,,,0.526954
+wwi relationship 012 counts,pass,,,0.012238
+wwi transaction state,pass,,,0.000337
+wwi relationship 012 drop staging,pass,,,0.001022
+wwi relationship 013 stage child,pass,,,0.533423
+wwi relationship 013 stage parent,pass,,,0.520080
+wwi relationship 013 counts,pass,,,0.025936
+wwi transaction state,pass,,,0.000435
+wwi relationship 013 drop staging,pass,,,0.001080
+wwi relationship 014 stage child,pass,,,0.523766
+wwi relationship 014 stage parent,pass,,,0.523747
+wwi relationship 014 counts,pass,,,0.014223
+wwi transaction state,pass,,,0.000369
+wwi relationship 014 drop staging,pass,,,0.001277
+wwi relationship 015 stage child,pass,,,0.521470
+wwi relationship 015 stage parent,pass,,,0.540131
+wwi relationship 015 counts,pass,,,0.015936
+wwi transaction state,pass,,,0.000317
+wwi relationship 015 drop staging,pass,,,0.001622
+wwi relationship 016 stage child,pass,,,0.527215
+wwi relationship 016 stage parent,pass,,,0.532565
+wwi relationship 016 counts,pass,,,0.015998
+wwi transaction state,pass,,,0.000372
+wwi relationship 016 drop staging,pass,,,0.001278
+wwi relationship 017 stage child,pass,,,0.535334
+wwi relationship 017 stage parent,pass,,,0.537438
+wwi relationship 017 counts,pass,,,0.018493
+wwi transaction state,pass,,,0.000332
+wwi relationship 017 drop staging,pass,,,0.001548
+wwi relationship 018 stage child,pass,,,0.533366
+wwi relationship 018 stage parent,pass,,,0.542404
+wwi relationship 018 counts,pass,,,0.016988
+wwi transaction state,pass,,,0.000362
+wwi relationship 018 drop staging,pass,,,0.001817
+wwi relationship 019 stage child,pass,,,0.546143
+wwi relationship 019 stage parent,pass,,,0.532474
+wwi relationship 019 counts,pass,,,0.019885
+wwi transaction state,pass,,,0.000363
+wwi relationship 019 drop staging,pass,,,0.000935
+wwi relationship 020 stage child,pass,,,0.548820
+wwi relationship 020 stage parent,pass,,,0.537716
+wwi relationship 020 counts,pass,,,0.045103
+wwi transaction state,pass,,,0.000335
+wwi relationship 020 drop staging,pass,,,0.000856
+wwi relationship 021 stage child,pass,,,0.902273
+wwi relationship 021 stage parent,pass,,,0.552785
+wwi relationship 021 counts,pass,,,0.032535
+wwi transaction state,pass,,,0.000452
+wwi relationship 021 drop staging,pass,,,0.001296
+wwi relationship 022 stage child,pass,,,0.549875
+wwi relationship 022 stage parent,pass,,,0.546450
+wwi relationship 022 counts,pass,,,0.019213
+wwi transaction state,pass,,,0.000368
+wwi relationship 022 drop staging,pass,,,0.002027
+wwi relationship 023 stage child,pass,,,0.543576
+wwi relationship 023 stage parent,pass,,,0.529808
+wwi relationship 023 counts,pass,,,0.013150
+wwi transaction state,pass,,,0.000327
+wwi relationship 023 drop staging,pass,,,0.001327
+wwi relationship 024 stage child,pass,,,0.542610
+wwi relationship 024 stage parent,pass,,,0.520989
+wwi relationship 024 counts,pass,,,0.093022
+wwi transaction state,pass,,,0.000387
+wwi relationship 024 drop staging,pass,,,0.001141
+wwi relationship 025 stage child,pass,,,0.519944
+wwi relationship 025 stage parent,pass,,,0.509240
+wwi relationship 025 counts,pass,,,0.008655
+wwi transaction state,pass,,,0.000429
+wwi relationship 025 drop staging,pass,,,0.001046
+wwi relationship 026 stage child,pass,,,0.502942
+wwi relationship 026 stage parent,pass,,,0.527176
+wwi relationship 026 counts,pass,,,0.072722
+wwi transaction state,pass,,,0.000377
+wwi relationship 026 drop staging,pass,,,0.001060
+wwi relationship 027 stage child,pass,,,0.506747
+wwi relationship 027 stage parent,pass,,,0.506297
+wwi relationship 027 counts,pass,,,0.009657
+wwi transaction state,pass,,,0.000409
+wwi relationship 027 drop staging,pass,,,0.001037
+wwi relationship 028 stage child,pass,,,0.503006
+wwi relationship 028 stage parent,pass,,,0.759649
+wwi relationship 028 counts,pass,,,0.008108
+wwi transaction state,pass,,,0.000300
+wwi relationship 028 drop staging,pass,,,0.001136
+wwi relationship 029 stage child,pass,,,0.506396
+wwi relationship 029 stage parent,pass,,,0.509470
+wwi relationship 029 counts,pass,,,0.011461
+wwi transaction state,pass,,,0.000455
+wwi relationship 029 drop staging,pass,,,0.001066
+wwi relationship 030 stage child,pass,,,0.508321
+wwi relationship 030 stage parent,pass,,,0.524201
+wwi relationship 030 counts,pass,,,0.013282
+wwi transaction state,pass,,,0.000354
+wwi relationship 030 drop staging,pass,,,0.000982
+wwi relationship 031 stage child,pass,,,0.535592
+wwi relationship 031 stage parent,pass,,,0.540628
+wwi relationship 031 counts,pass,,,0.016757
+wwi transaction state,pass,,,0.000286
+wwi relationship 031 drop staging,pass,,,0.001150
+wwi relationship 032 stage child,pass,,,0.534867
+wwi relationship 032 stage parent,pass,,,0.535408
+wwi relationship 032 counts,pass,,,0.011453
+wwi transaction state,pass,,,0.000320
+wwi relationship 032 drop staging,pass,,,0.001589
+wwi relationship 033 stage child,pass,,,0.550634
+wwi relationship 033 stage parent,pass,,,0.532673
+wwi relationship 033 counts,pass,,,0.017002
+wwi transaction state,pass,,,0.000418
+wwi relationship 033 drop staging,pass,,,0.001356
+wwi relationship 034 stage child,pass,,,0.566002
+wwi relationship 034 stage parent,pass,,,0.514227
+wwi relationship 034 counts,pass,,,0.011309
+wwi transaction state,pass,,,0.000375
+wwi relationship 034 drop staging,pass,,,0.000921
+wwi relationship 035 stage child,pass,,,0.520765
+wwi relationship 035 stage parent,pass,,,0.543397
+wwi relationship 035 counts,pass,,,0.024779
+wwi transaction state,pass,,,0.000311
+wwi relationship 035 drop staging,pass,,,0.001407
+wwi relationship 036 stage child,pass,,,0.538067
+wwi relationship 036 stage parent,pass,,,0.543205
+wwi relationship 036 counts,pass,,,0.013082
+wwi transaction state,pass,,,0.000344
+wwi relationship 036 drop staging,pass,,,0.001271
+wwi relationship 037 stage child,pass,,,0.544097
+wwi relationship 037 stage parent,pass,,,0.540962
+wwi relationship 037 counts,pass,,,0.012206
+wwi transaction state,pass,,,0.000692
+wwi relationship 037 drop staging,pass,,,0.000931
+wwi relationship 038 stage child,pass,,,0.544003
+wwi relationship 038 stage parent,pass,,,0.542070
+wwi relationship 038 counts,pass,,,0.018529
+wwi transaction state,pass,,,0.000375
+wwi relationship 038 drop staging,pass,,,0.001761
+wwi relationship 039 stage child,pass,,,0.537200
+wwi relationship 039 stage parent,pass,,,0.561317
+wwi relationship 039 counts,pass,,,0.020661
+wwi transaction state,pass,,,0.000508
+wwi relationship 039 drop staging,pass,,,0.001126
+wwi relationship 040 stage child,pass,,,0.542050
+wwi relationship 040 stage parent,pass,,,0.547947
+wwi relationship 040 counts,pass,,,0.008758
+wwi transaction state,pass,,,0.000338
+wwi relationship 040 drop staging,pass,,,0.000974
+wwi relationship 041 stage child,pass,,,0.538372
+wwi relationship 041 stage parent,pass,,,0.568207
+wwi relationship 041 counts,pass,,,0.046167
+wwi transaction state,pass,,,0.000446
+wwi relationship 041 drop staging,pass,,,0.001411
+wwi relationship 042 stage child,pass,,,0.539313
+wwi relationship 042 stage parent,pass,,,0.528811
+wwi relationship 042 counts,pass,,,0.006299
+wwi transaction state,pass,,,0.000343
+wwi relationship 042 drop staging,pass,,,0.000973
+wwi relationship 043 stage child,pass,,,0.538830
+wwi relationship 043 stage parent,pass,,,0.537691
+wwi relationship 043 counts,pass,,,0.038923
+wwi transaction state,pass,,,0.000439
+wwi relationship 043 drop staging,pass,,,0.002136
+wwi relationship 044 stage child,pass,,,0.529308
+wwi relationship 044 stage parent,pass,,,0.513759
+wwi relationship 044 counts,pass,,,0.016615
+wwi transaction state,pass,,,0.000617
+wwi relationship 044 drop staging,pass,,,0.001327
+wwi relationship 045 stage child,pass,,,0.574172
+wwi relationship 045 stage parent,pass,,,0.523994
+wwi relationship 045 counts,pass,,,0.070098
+wwi transaction state,pass,,,0.000395
+wwi relationship 045 drop staging,pass,,,0.001227
+wwi relationship 046 stage child,pass,,,0.537377
+wwi relationship 046 stage parent,pass,,,0.512821
+wwi relationship 046 counts,pass,,,0.108752
+wwi transaction state,pass,,,0.000402
+wwi relationship 046 drop staging,pass,,,0.001075
+wwi relationship 047 stage child,pass,,,0.579796
+wwi relationship 047 stage parent,pass,,,0.556425
+wwi relationship 047 counts,pass,,,0.137575
+wwi transaction state,pass,,,0.000381
+wwi relationship 047 drop staging,pass,,,0.000971
+wwi relationship 048 stage child,pass,,,0.555240
+wwi relationship 048 stage parent,pass,,,0.542408
+wwi relationship 048 counts,pass,,,0.057326
+wwi transaction state,pass,,,0.000334
+wwi relationship 048 drop staging,pass,,,0.000921
+wwi relationship 049 stage child,pass,,,0.542975
+wwi relationship 049 stage parent,pass,,,0.550821
+wwi relationship 049 counts,pass,,,0.065646
+wwi transaction state,pass,,,0.000408
+wwi relationship 049 drop staging,pass,,,0.001032
+wwi relationship 050 stage child,pass,,,0.661578
+wwi relationship 050 stage parent,pass,,,0.625502
+wwi relationship 050 counts,pass,,,0.134803
+wwi transaction state,pass,,,0.000350
+wwi relationship 050 drop staging,pass,,,0.000968
+wwi relationship 051 stage child,pass,,,0.609762
+wwi relationship 051 stage parent,pass,,,0.580992
+wwi relationship 051 counts,pass,,,0.210558
+wwi transaction state,pass,,,0.000403
+wwi relationship 051 drop staging,pass,,,0.000980
+wwi relationship 052 stage child,pass,,,0.564655
+wwi relationship 052 stage parent,pass,,,0.519378
+wwi relationship 052 counts,pass,,,0.143309
+wwi transaction state,pass,,,0.000342
+wwi relationship 052 drop staging,pass,,,0.001027
+wwi relationship 053 stage child,pass,,,0.568862
+wwi relationship 053 stage parent,pass,,,0.548316
+wwi relationship 053 counts,pass,,,0.166189
+wwi transaction state,pass,,,0.000353
+wwi relationship 053 drop staging,pass,,,0.001050
+wwi relationship 054 stage child,pass,,,0.564889
+wwi relationship 054 stage parent,pass,,,0.534217
+wwi relationship 054 counts,pass,,,0.051198
+wwi transaction state,pass,,,0.000772
+wwi relationship 054 drop staging,pass,,,0.001072
+wwi relationship 055 stage child,pass,,,0.537266
+wwi relationship 055 stage parent,pass,,,0.521997
+wwi relationship 055 counts,pass,,,0.061588
+wwi transaction state,pass,,,0.000447
+wwi relationship 055 drop staging,pass,,,0.001036
+wwi relationship 056 stage child,pass,,,0.557786
+wwi relationship 056 stage parent,pass,,,0.517310
+wwi relationship 056 counts,pass,,,0.062425
+wwi transaction state,pass,,,0.000448
+wwi relationship 056 drop staging,pass,,,0.002102
+wwi relationship 057 stage child,pass,,,0.530394
+wwi relationship 057 stage parent,pass,,,0.517727
+wwi relationship 057 counts,pass,,,0.068674
+wwi transaction state,pass,,,0.000521
+wwi relationship 057 drop staging,pass,,,0.001996
+wwi relationship 058 stage child,pass,,,0.530285
+wwi relationship 058 stage parent,pass,,,0.540681
+wwi relationship 058 counts,pass,,,0.083864
+wwi transaction state,pass,,,0.000647
+wwi relationship 058 drop staging,pass,,,0.002033
+wwi relationship 059 stage child,pass,,,0.567123
+wwi relationship 059 stage parent,pass,,,0.508257
+wwi relationship 059 counts,pass,,,0.046006
+wwi transaction state,pass,,,0.000534
+wwi relationship 059 drop staging,pass,,,0.001163
+wwi relationship 060 stage child,pass,,,0.545698
+wwi relationship 060 stage parent,pass,,,0.541008
+wwi relationship 060 counts,pass,,,0.156434
+wwi transaction state,pass,,,0.000432
+wwi relationship 060 drop staging,pass,,,0.001489
+wwi relationship 061 stage child,pass,,,0.550571
+wwi relationship 061 stage parent,pass,,,0.520228
+wwi relationship 061 counts,pass,,,0.095101
+wwi transaction state,pass,,,0.000828
+wwi relationship 061 drop staging,pass,,,0.002033
+wwi relationship 062 stage child,pass,,,0.580403
+wwi relationship 062 stage parent,pass,,,0.544001
+wwi relationship 062 counts,pass,,,0.059025
+wwi transaction state,pass,,,0.000495
+wwi relationship 062 drop staging,pass,,,0.000967
+wwi relationship 063 stage child,pass,,,0.610236
+wwi relationship 063 stage parent,pass,,,0.527468
+wwi relationship 063 counts,pass,,,0.178119
+wwi transaction state,pass,,,0.000379
+wwi relationship 063 drop staging,pass,,,0.001088
+wwi relationship 064 stage child,pass,,,0.576502
+wwi relationship 064 stage parent,pass,,,0.544990
+wwi relationship 064 counts,pass,,,0.276689
+wwi transaction state,pass,,,0.000388
+wwi relationship 064 drop staging,pass,,,0.001373
+wwi relationship 065 stage child,pass,,,0.565646
+wwi relationship 065 stage parent,pass,,,0.521227
+wwi relationship 065 counts,pass,,,0.140253
+wwi transaction state,pass,,,0.000379
+wwi relationship 065 drop staging,pass,,,0.001487
+wwi relationship 066 stage child,pass,,,0.567953
+wwi relationship 066 stage parent,pass,,,0.517614
+wwi relationship 066 counts,pass,,,0.205690
+wwi transaction state,pass,,,0.000412
+wwi relationship 066 drop staging,pass,,,0.001220
+wwi relationship 067 stage child,pass,,,0.539453
+wwi relationship 067 stage parent,pass,,,0.528596
+wwi relationship 067 counts,pass,,,0.066349
+wwi transaction state,pass,,,0.000439
+wwi relationship 067 drop staging,pass,,,0.001014
+wwi relationship 068 stage child,pass,,,0.533797
+wwi relationship 068 stage parent,pass,,,0.544526
+wwi relationship 068 counts,pass,,,0.144164
+wwi transaction state,pass,,,0.000359
+wwi relationship 068 drop staging,pass,,,0.001072
+wwi relationship 069 stage child,pass,,,0.566088
+wwi relationship 069 stage parent,pass,,,0.531635
+wwi relationship 069 counts,pass,,,0.067676
+wwi transaction state,pass,,,0.000347
+wwi relationship 069 drop staging,pass,,,0.001539
+wwi relationship 070 stage child,pass,,,0.547958
+wwi relationship 070 stage parent,pass,,,0.519188
+wwi relationship 070 counts,pass,,,0.069023
+wwi transaction state,pass,,,0.000421
+wwi relationship 070 drop staging,pass,,,0.001289
+wwi relationship 071 stage child,pass,,,0.533038
+wwi relationship 071 stage parent,pass,,,0.521196
+wwi relationship 071 counts,pass,,,0.061976
+wwi transaction state,pass,,,0.000402
+wwi relationship 071 drop staging,pass,,,0.001115
+wwi relationship 072 stage child,pass,,,0.544019
+wwi relationship 072 stage parent,pass,,,0.535197
+wwi relationship 072 counts,pass,,,0.069337
+wwi transaction state,pass,,,0.000346
+wwi relationship 072 drop staging,pass,,,0.001029
+wwi relationship 073 stage child,pass,,,0.523263
+wwi relationship 073 stage parent,pass,,,0.543669
+wwi relationship 073 counts,pass,,,0.018731
+wwi transaction state,pass,,,0.000312
+wwi relationship 073 drop staging,pass,,,0.001325
+wwi relationship 074 stage child,pass,,,0.537911
+wwi relationship 074 stage parent,pass,,,0.546506
+wwi relationship 074 counts,pass,,,0.007397
+wwi transaction state,pass,,,0.000322
+wwi relationship 074 drop staging,pass,,,0.000976
+wwi relationship 075 stage child,pass,,,0.540273
+wwi relationship 075 stage parent,pass,,,0.534137
+wwi relationship 075 counts,pass,,,0.017736
+wwi transaction state,pass,,,0.000512
+wwi relationship 075 drop staging,pass,,,0.001026
+wwi relationship 076 stage child,pass,,,0.534673
+wwi relationship 076 stage parent,pass,,,0.539387
+wwi relationship 076 counts,pass,,,0.016317
+wwi transaction state,pass,,,0.000725
+wwi relationship 076 drop staging,pass,,,0.000943
+wwi relationship 077 stage child,pass,,,0.546261
+wwi relationship 077 stage parent,pass,,,0.547980
+wwi relationship 077 counts,pass,,,0.009204
+wwi transaction state,pass,,,0.000365
+wwi relationship 077 drop staging,pass,,,0.001075
+wwi relationship 078 stage child,pass,,,0.547395
+wwi relationship 078 stage parent,pass,,,0.539897
+wwi relationship 078 counts,pass,,,0.010898
+wwi transaction state,pass,,,0.000284
+wwi relationship 078 drop staging,pass,,,0.001173
+wwi relationship 079 stage child,pass,,,0.553952
+wwi relationship 079 stage parent,pass,,,0.541977
+wwi relationship 079 counts,pass,,,0.016491
+wwi transaction state,pass,,,0.000349
+wwi relationship 079 drop staging,pass,,,0.000943
+wwi relationship 080 stage child,pass,,,0.534883
+wwi relationship 080 stage parent,pass,,,0.541312
+wwi relationship 080 counts,pass,,,0.015462
+wwi transaction state,pass,,,0.006535
+wwi relationship 080 drop staging,pass,,,0.007374
+wwi relationship 081 stage child,pass,,,0.540446
+wwi relationship 081 stage parent,pass,,,0.555770
+wwi relationship 081 counts,pass,,,0.016056
+wwi transaction state,pass,,,0.000513
+wwi relationship 081 drop staging,pass,,,0.001471
+wwi relationship 082 stage child,pass,,,0.548480
+wwi relationship 082 stage parent,pass,,,0.544919
+wwi relationship 082 counts,pass,,,0.012840
+wwi transaction state,pass,,,0.000460
+wwi relationship 082 drop staging,pass,,,0.004132
+wwi relationship 083 stage child,pass,,,0.541360
+wwi relationship 083 stage parent,pass,,,0.542037
+wwi relationship 083 counts,pass,,,0.017824
+wwi transaction state,pass,,,0.000510
+wwi relationship 083 drop staging,pass,,,0.001172
+wwi relationship 084 stage child,pass,,,0.561008
+wwi relationship 084 stage parent,pass,,,0.540101
+wwi relationship 084 counts,pass,,,0.011019
+wwi transaction state,pass,,,0.000346
+wwi relationship 084 drop staging,pass,,,0.000949
+wwi relationship 085 stage child,pass,,,0.553049
+wwi relationship 085 stage parent,pass,,,0.539661
+wwi relationship 085 counts,pass,,,0.010765
+wwi transaction state,pass,,,0.000429
+wwi relationship 085 drop staging,pass,,,0.001209
+wwi relationship 086 stage child,pass,,,0.545403
+wwi relationship 086 stage parent,pass,,,0.540058
+wwi relationship 086 counts,pass,,,0.014777
+wwi transaction state,pass,,,0.000358
+wwi relationship 086 drop staging,pass,,,0.000944
+wwi relationship 087 stage child,pass,,,0.536294
+wwi relationship 087 stage parent,pass,,,0.546202
+wwi relationship 087 counts,pass,,,0.016249
+wwi transaction state,pass,,,0.000325
+wwi relationship 087 drop staging,pass,,,0.001136
+wwi relationship 088 stage child,pass,,,0.535118
+wwi relationship 088 stage parent,pass,,,0.550875
+wwi relationship 088 counts,pass,,,0.013754
+wwi transaction state,pass,,,0.000291
+wwi relationship 088 drop staging,pass,,,0.002050
+wwi relationship 089 stage child,pass,,,0.535451
+wwi relationship 089 stage parent,pass,,,0.538702
+wwi relationship 089 counts,pass,,,0.006931
+wwi transaction state,pass,,,0.000350
+wwi relationship 089 drop staging,pass,,,0.000938
+wwi relationship 090 stage child,pass,,,0.541778
+wwi relationship 090 stage parent,pass,,,0.547651
+wwi relationship 090 counts,pass,,,0.017843
+wwi transaction state,pass,,,0.000403
+wwi relationship 090 drop staging,pass,,,0.001011
+wwi relationship 091 stage child,pass,,,0.592065
+wwi relationship 091 stage parent,pass,,,0.543020
+wwi relationship 091 counts,pass,,,0.137838
+wwi transaction state,pass,,,0.000412
+wwi relationship 091 drop staging,pass,,,0.001065
+wwi relationship 092 stage child,pass,,,0.600808
+wwi relationship 092 stage parent,pass,,,0.547103
+wwi relationship 092 counts,pass,,,0.160984
+wwi transaction state,pass,,,0.000363
+wwi relationship 092 drop staging,pass,,,0.001000
+wwi relationship 093 stage child,pass,,,0.583275
+wwi relationship 093 stage parent,pass,,,0.587463
+wwi relationship 093 counts,pass,,,0.214036
+wwi transaction state,pass,,,0.000342
+wwi relationship 093 drop staging,pass,,,0.001000
+wwi relationship 094 stage child,pass,,,0.587405
+wwi relationship 094 stage parent,pass,,,0.534448
+wwi relationship 094 counts,pass,,,0.136903
+wwi transaction state,pass,,,0.000406
+wwi relationship 094 drop staging,pass,,,0.000960
+wwi relationship 095 stage child,pass,,,0.589238
+wwi relationship 095 stage parent,pass,,,0.540087
+wwi relationship 095 counts,pass,,,0.162103
+wwi transaction state,pass,,,0.000340
+wwi relationship 095 drop staging,pass,,,0.001004
+wwi relationship 096 stage child,pass,,,0.586729
+wwi relationship 096 stage parent,pass,,,0.531227
+wwi relationship 096 counts,pass,,,0.132287
+wwi transaction state,pass,,,0.000387
+wwi relationship 096 drop staging,pass,,,0.001063
+wwi relationship 097 stage child,pass,,,0.551558
+wwi relationship 097 stage parent,pass,,,0.525127
+wwi relationship 097 counts,pass,,,0.133057
+wwi transaction state,pass,,,0.000401
+wwi relationship 097 drop staging,pass,,,0.001020
+wwi relationship 098 stage child,pass,,,0.571813
+wwi relationship 098 stage parent,pass,,,0.553914
+wwi relationship 098 counts,pass,,,0.023737
+wwi transaction state,pass,,,0.000415
+wwi relationship 098 drop staging,pass,,,0.001201
+wwi JOINS-01,pass,,,0.744126
+wwi JOINS-02,pass,,,0.662467
+wwi JOINS-03,pass,,,0.547721
+wwi JOINS-04,pass,,,0.572962
+wwi JOINS-05,pass,,,0.549417
+wwi JOINS-06,pass,,,0.544187
+wwi JOINS-07,pass,,,0.556849
+wwi JOINS-08,pass,,,0.554232
+wwi JOINS-09,pass,,,0.736214
+wwi JOINS-10,pass,,,0.139646
+wwi rollback,pass,,,0.068971
+finance transaction state,pass,,,0.000482
+finance recover rollback,pass,,,0.000181
+finance recreate transaction,pass,,,0.000194
+finance site views 0,pass,,,0.000428
+finance site views 1,pass,,,0.183785
+finance site views 2,pass,,,0.184827
+finance site views 3,pass,,,0.194793
+finance site views 4,pass,,,0.199793
+finance site views 5,pass,,,0.228285
+finance site views 6,pass,,,0.213049
+finance relationship 001 stage child,pass,,,0.550055
+finance relationship 001 stage parent,pass,,,0.547945
+finance relationship 001 counts,pass,,,0.012616
+finance transaction state,pass,,,0.000443
+finance relationship 001 drop staging,pass,,,0.001274
+finance relationship 002 stage child,pass,,,0.702013
+finance relationship 002 stage parent,pass,,,0.538627
+finance relationship 002 counts,pass,,,0.154372
+finance transaction state,pass,,,0.000383
+finance relationship 002 drop staging,pass,,,0.002071
+finance relationship 003 stage child,pass,,,1.431352
+finance relationship 003 stage parent,pass,,,0.537458
+finance relationship 003 counts,pass,,,1.999549
+finance transaction state,pass,,,0.000380
+finance relationship 003 drop staging,pass,,,0.001825
+finance relationship 004 stage child,pass,,,1.466200
+finance relationship 004 stage parent,pass,,,0.524963
+finance relationship 004 counts,pass,,,1.985227
+finance transaction state,pass,,,0.000338
+finance relationship 004 drop staging,pass,,,0.002001
+finance relationship 005 stage child,pass,,,1.533707
+finance relationship 005 stage parent,pass,,,0.557543
+finance relationship 005 counts,pass,,,2.113453
+finance transaction state,pass,,,0.000364
+finance relationship 005 drop staging,pass,,,0.001833
+finance JOINS-01,pass,,,3.855320
+finance JOINS-02,pass,,,0.553941
+finance JOINS-03,pass,,,0.568728
+finance JOINS-04,pass,,,0.569100
+finance JOINS-05,pass,,,0.579641
+finance JOINS-06,pass,,,4.060452
+finance JOINS-07,pass,,,2.087530
+finance rollback,pass,,,0.016343
+iot transaction state,pass,,,0.000545
+iot recover rollback,pass,,,0.000176
+iot recreate transaction,pass,,,0.000147
+iot site views 0,pass,,,0.000388
+iot site views 1,pass,,,0.198986
+iot site views 2,pass,,,0.200049
+iot site views 3,pass,,,0.192773
+iot site views 4,pass,,,0.257533
+iot site views 5,pass,,,0.197941
+iot site views 6,pass,,,0.193207
+iot relationship 001 stage child,pass,,,0.553167
+iot relationship 001 stage parent,pass,,,0.549618
+iot relationship 001 counts,pass,,,0.010573
+iot transaction state,pass,,,0.000368
+iot relationship 001 drop staging,pass,,,0.001391
+iot relationship 002 stage child,pass,,,0.538605
+iot relationship 002 stage parent,pass,,,0.550157
+iot relationship 002 counts,pass,,,0.012351
+iot transaction state,pass,,,0.000504
+iot relationship 002 drop staging,pass,,,0.001025
+iot relationship 003 stage child,pass,,,3.259984
+iot relationship 003 stage parent,pass,,,0.554932
+iot relationship 003 counts,pass,,,4.682045
+iot transaction state,pass,,,0.000364
+iot relationship 003 drop staging,pass,,,0.000954
+iot relationship 004 stage child,pass,,,0.571375
+iot relationship 004 stage parent,pass,,,0.544062
+iot relationship 004 counts,pass,,,0.018443
+iot transaction state,pass,,,0.000296
+iot relationship 004 drop staging,pass,,,0.000843
+iot relationship 005 stage child,pass,,,0.554135
+iot relationship 005 stage parent,pass,,,0.532249
+iot relationship 005 counts,pass,,,0.008646
+iot transaction state,pass,,,0.000320
+iot relationship 005 drop staging,pass,,,0.001331
+iot relationship 006 stage child,pass,,,0.617928
+iot relationship 006 stage parent,pass,,,4.004168
+iot relationship 006 counts,pass,,,20.124224
+iot transaction state,pass,,,0.001023
+iot relationship 006 drop staging,pass,,,0.001426
+iot JOINS-01,pass,,,3.351843
+iot JOINS-02,pass,,,0.554006
+iot JOINS-03,pass,,,0.528618
+iot JOINS-04,pass,,,0.546681
+iot JOINS-05,pass,,,0.553340
+iot JOINS-06,pass,,,0.544734
+iot JOINS-07,pass,,,2.853878
+iot JOINS-08,pass,,,4.317364
+iot rollback,pass,,,0.025730
+check ProjectDataset source,pass,,,0.002620
+drop owned ProjectDataset alias,pass,,,0.000414
+catalog inventory,pass,,,0.031503

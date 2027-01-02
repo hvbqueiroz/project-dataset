@@ -64,7 +64,8 @@ $meta = [ordered]@{
     sizes = @([ordered]@{ id = 'base'; label = 'Base sample (about 24 MB as Parquet)' })
     manifest = 'wwi/base/manifest.json'
     tested = $true
-    joinCheck = ''
+    joinTitle = 'Join the sales tables'
+    joinCheck = 'Invoice lines joined with invoices, customers, orders (optional), salespeople, delivery methods, stock items and package types: 228,265 rows on SQL Server 2025 and Azure SQL Database. All 98 relationships were checked on both platforms: every key has a match.'
     notes = 'Known limits (tested 2026-12-30 and 2026-12-31): the Border columns of application_countries and application_stateprovinces hold WKT text up to 449 KB. PolyBase infers varchar(8000), so a plain SELECT * fails with error 16507, and a JSON read declared varchar(8000) silently cuts the text short with no error. The SQL below declares them varchar(max). In CSV, booleans are stored as 1/0 and binary columns as hex; in JSON, binary columns are base64. Both read back the original bytes (tested 2026-12-31). Empty strings in CSV read as NULL. In CSV, application_systemparameters has one row whose ApplicationSettings value spans several lines; use the Parquet or Delta copy for that table.'
     # Text columns longer than 8,000 bytes (task 17 evidence: errors 16507 and 4863, and
     # silent truncation in JSON). The site declares them varchar(max) in every snippet.
@@ -79,7 +80,8 @@ $meta = [ordered]@{
         sizes = @([ordered]@{ id = 'small'; label = 'Small (about 256 MB as Parquet)' })
         manifest = 'finance/small/manifest.json'
         tested = $true
-        joinCheck = ''
+        joinTitle = 'Join trades to securities, exchanges, accounts and prices'
+        joinCheck = 'Trades joined with securities, exchanges, accounts and that day''s price (optional): 5,199,981 rows on SQL Server 2025 and Azure SQL Database. All 5 relationships were checked on both platforms: every key has a match.'
       }
       iot = [ordered]@{
         id = 'iot'; title = 'Manufacturing IoT'; domain = 'Manufacturing and sensors'
@@ -90,7 +92,7 @@ $meta = [ordered]@{
         sizes = @([ordered]@{ id = 'small'; label = 'Small (about 163 MB as Parquet)' })
         manifest = 'iot/small/manifest.json'
         tested = $true
-        joinCheck = ''
+        joinCheck = 'Alerts joined with the reading that caused them, the device, its site and model, and maintenance (optional): 10,157 rows on SQL Server 2025 and Azure SQL Database. All 6 relationships were checked on both platforms: every key has a match.'
       }
 }
 $meta.tpch.tested = $true; $meta.contoso.tested = $true
@@ -143,18 +145,19 @@ do {
 
 # Per-snippet evidence from the PolyBase test harness (sql\polybase\harness):
 # a snippet is "tested" only if it passed on both SQL Server 2025 and Azure SQL Database.
-# Task 17 results load first; task 19 results (the current site SQL, retested) replace them.
+# Task 17 results load first; later runs (task 19: the current site SQL, retested; task 20:
+# the WWI, Finance and IoT joins) replace earlier results for the same snippet.
 $evidence = @{}
 $retested = @{}
-foreach ($run in '', 'task19\') {
+foreach ($run in '', 'task19\', 'task20\') {
   foreach ($platform in 'sqlserver', 'azuresql') {
     $file = Join-Path $root "sql\polybase\results\$($run)snippets-$platform.csv"
     if (-not (Test-Path $file)) { continue }
     foreach ($e in (Import-Csv $file)) {
       $k = "$($e.dataset)/$($e.table)/$($e.format)/$($e.snippet)"
-      if (-not $evidence.ContainsKey($k) -or ($run -and -not $retested.ContainsKey($k))) { $evidence[$k] = @{} }
+      if (-not $evidence.ContainsKey($k) -or ($run -and $retested[$k] -ne $run)) { $evidence[$k] = @{} }
       $evidence[$k][$platform] = $e
-      if ($run) { $retested[$k] = $true }
+      if ($run) { $retested[$k] = $run }
     }
   }
 }
@@ -207,7 +210,7 @@ $datasets = foreach ($d in $meta.Values) {
   $joinsStatus = if ($joinKeys.Count -eq 0) { 'untested' } elseif (@($joinKeys | Where-Object { (Get-Status $_ $false).status -ne 'tested' }).Count) { 'failed' } else { 'tested' }
   [ordered]@{
     id = $d.id; title = $d.title; domain = $d.domain; summary = $d.summary; source = $d.source
-    license = $d.license; licenseStatus = $d.licenseStatus; sizes = $d.sizes; joinCheck = $d.joinCheck; notes = $d.notes
+    license = $d.license; licenseStatus = $d.licenseStatus; sizes = $d.sizes; joinTitle = $d.joinTitle; joinCheck = $d.joinCheck; notes = $d.notes
     tested = [bool]$d.tested; typeSource = $(if ($d.manifest) { 'manifest' } else { 'polybase' })
     viewsStatus = $viewsStatus; joinsStatus = $joinsStatus
     tables = @($tables)
