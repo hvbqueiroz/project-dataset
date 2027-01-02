@@ -324,7 +324,9 @@
       snippet('Views', viewsSql(d, size), d.viewsStatus || 'untested') +
 
       (JOINS[d.id] ? '<h2>4. Join all ' + d.tables.length + ' tables</h2><p>' + esc(d.joinCheck) + '</p>' +
-        snippet('Join check and example query (needs step 3)', JOINS[d.id].join('\n'), d.joinsStatus || 'untested') : '') +
+        snippet('Join check and example query (needs step 3)', JOINS[d.id].join('\n'), d.joinsStatus || 'untested') :
+        '<h2>4. Join the tables</h2><p>A tested join example for this dataset is in progress. Until then, join the step 3 views using the relationships below. ' +
+        'Stage the columns you need into temp tables first (<code>SELECT ... INTO #t</code>): joining many PolyBase views directly was slow in our tests.</p>') +
 
       '<h2>Tables</h2>' + tableDetails +
       '<h2>Relationships</h2><table><thead><tr><th>Table</th><th>Columns</th><th></th><th>References</th><th>Columns</th></tr></thead><tbody>' +
